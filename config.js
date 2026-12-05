@@ -2,7 +2,7 @@
  * ============================================================================
  * CELEBRATION EDITION — INTERACTIVE BIRTHDAY GIFT TEMPLATE CONFIG
  * ============================================================================
- * Customized for Harsh's 21st Birthday — From Yukti ♥
+ * Finalized for Harsh ("Sherrr")'s 21st Birthday — From Yukti ♥
  * ============================================================================
  */
 
@@ -18,10 +18,10 @@ window.BDAY_CONFIG = {
    */
   recipient: {
     name: "Harsh",
-    nickname: "",
-    ageOrMilestone: "LEVEL 21 UNLOCKED ✨",
+    nickname: "Sherrr",
+    ageOrMilestone: "LEVEL 21 UNLOCKED 👑",
     heroTagline:
-      "The guy who makes every ordinary day feel like my favorite memory.",
+      "My favorite person, my safest place, and the best part of every single day.",
   },
 
   /**
@@ -29,17 +29,16 @@ window.BDAY_CONFIG = {
    */
   countdown: {
     enabled: true,
-    // Temporary unlocked time for editing/previewing; switch back to "2026-12-06T00:00:00+05:30" when ready
-    targetDateISO: "2026-12-05T13:00:00+05:30",
+    targetDateISO: "2026-12-06T00:00:00+05:30",
     showZeroTimerOnUnlock: true,
     lockedBadge: "JUST FOR YOU ♥",
-    lockedTitle: "Almost Midnight...",
-    lockedSubtitle: "Counting down every second to your day, Harsh ✨",
+    lockedTitle: "Almost Your Day, Sherrr ♥",
+    lockedSubtitle: "Counting down every second until you turn 21...",
     lockedButtonText: "Unlocks at 12:00 AM ⏳",
-    unlockedBadge: "IT’S OFFICIALLY YOUR DAY ✨",
-    unlockedTitle: "Happy 21st, My Favorite Person ♥",
+    unlockedBadge: "6TH DECEMBER • IT'S FINALLY TIME ✨",
+    unlockedTitle: "Happy 21st Birthday, My Sherrr ♥",
     unlockedSubtitle:
-      "Turn up the volume — Yukti made something special for you.",
+      "Turn up the volume — Yukti made a little world just for you.",
     proceedButtonText: "Unlock Your Surprise ♥",
   },
 
@@ -49,7 +48,7 @@ window.BDAY_CONFIG = {
   audio: {
     enabled: true,
     trackTitle: "Barsaat",
-    artistName: "Birthday Vibe",
+    artistName: "For My Sherrr ♥",
     audioUrl: "./assets/Lover.mp3/Barsaat.mp3",
   },
 
@@ -58,43 +57,43 @@ window.BDAY_CONFIG = {
    */
   cakeMoment: {
     enabled: true,
-    promptText: "Tap To Make A Wish & Blow Candles 🎂",
+    promptText: "Close your eyes, make a wish & blow the candles, Sherrr 🎂",
     afterBlowQuote:
-      "Make your biggest wish, Harsh — I’m always right here cheering for you ♥",
+      "Whatever you just wished for, Harsh — I hope it comes true, and I get to be right beside you for all of it ♥",
     nextButtonText: "Next Surprise →",
   },
 
   /**
-   * 6. STAGE 3 — POP THE BALLOONS MINI-GAME ("REASONS YOU'RE ICONIC")
+   * 6. STAGE 3 — POP THE BALLOONS MINI-GAME
    */
   reasons: {
     enabled: true,
     kicker: "Mini-Game • Tap Every Balloon",
-    sectionTitle: "5 Things I Adore About You",
+    sectionTitle: "5 Reasons I'm Obsessed With You",
     items: [
       {
         label: "1",
-        text: "My Favorite Notification 📱",
+        text: "My Favorite Notification 📱♥",
         color: "#ff4d8d",
       },
       {
         label: "2",
-        text: "Best Hugs & Safest Place ♥",
+        text: "My Sherrr, My Safest Place 🦁✨",
         color: "#ffd166",
       },
       {
         label: "3",
-        text: "My 2 AM Comfort Person 🌙",
+        text: "Best Hugs & 2 AM Comfort Person 🌙",
         color: "#a855f7",
       },
       {
         label: "4",
-        text: "Effortlessly Handsome ✨",
+        text: "Effortlessly Handsome (Always) 🔥",
         color: "#38bdf8",
       },
       {
         label: "5",
-        text: "10/10 Main Character Energy 👑",
+        text: "My Forever Favorite Human 💍♥",
         color: "#fb7185",
       },
     ],
@@ -112,38 +111,38 @@ window.BDAY_CONFIG = {
     items: [
       {
         imageUrl: "./assets/pics/WhatsApp Image 2026-12-05 at 21.49.45 (1).jpeg",
-        dateTag: "Favorite Memory",
-        caption: "The kind of moment I never want to forget.",
+        dateTag: "My Favorite Smile",
+        caption: "One look at you and my whole mood resets ♥",
         secretNote:
-          "Every time I look at this photo, I remember how happy and at ease you make me feel. Always my favorite.",
+          "You don’t even realize how effortlessly you make my worst days better, Sherrr.",
       },
       {
         imageUrl: "./assets/pics/WhatsApp Image 2026-12-05 at 21.49.45.jpeg",
         dateTag: "Us Against The World",
-        caption: "My favorite place is right next to you.",
+        caption: "Exactly where I always want to be ✨",
         secretNote:
-          "No matter how busy life gets, being with you feels like hitting pause on everything else.",
+          "No matter how chaotic life gets, being with you always feels like home.",
       },
       {
         imageUrl: "./assets/pics/WhatsApp Image 2026-12-05 at 21.49.46.jpeg",
-        dateTag: "Always Smiling",
-        caption: "You make even the simplest days feel special.",
+        dateTag: "Main Character",
+        caption: "21 looks dangerously good on you 🔥",
         secretNote:
-          "Your smile fixes my worst moods in two seconds flat—please never stop smiling like this.",
+          "Still can’t get over how lucky I am to call you mine, Harsh.",
       },
       {
         imageUrl: "./assets/pics/WhatsApp Image 2026-12-05 at 21.49.47 (1).jpeg",
         dateTag: "Core Memory",
-        caption: "One of those moments I’d replay a hundred times.",
+        caption: "Some moments I wish I could pause forever 🌙",
         secretNote:
-          "Still one of my favorite days with you. Here’s to making a thousand more memories just like this one.",
+          "Every little memory with you is my favorite chapter.",
       },
       {
         imageUrl: "./assets/pics/WhatsApp Image 2026-12-05 at 21.49.47.jpeg",
-        dateTag: "My Forever Vibe",
-        caption: "21 looks so good on you, Harsh.",
+        dateTag: "Forever Vibe",
+        caption: "Here’s to 21 and a hundred more together ♥",
         secretNote:
-          "So proud of the person you are becoming. I’m always in your corner, today and every day after.",
+          "Thank you for loving me the way you do. Always yours — Yukti.",
       },
     ],
     nextButtonText: "Open Secret Letter →",
@@ -155,14 +154,15 @@ window.BDAY_CONFIG = {
   letter: {
     enabled: true,
     envelopeBadge: "PRIVATE LETTER",
-    envelopeLabel: "For Harsh ♥",
-    title: "To My Favorite Human",
+    envelopeLabel: "For My Sherrr ♥",
+    title: "To My Favorite Human, Harsh",
     paragraphs: [
-      "Happy 21st Birthday, Harsh. Turning 21 is a big milestone, and I couldn’t be happier to celebrate it right beside you.",
-      "Thank you for being my calm on chaotic days, my biggest source of laughter, and the person who always makes me feel understood and safe. You have no idea how much peace and happiness you bring into my life just by being you.",
-      "May this new chapter bring you everything you’ve been working toward, endless reasons to smile, and memories we’ll still be talking about years from now. Have the happiest 21st, love.",
+      "Happy 21st Birthday, Sherrr ♥",
+      "I don't say this enough, but having you in my life is genuinely the best thing that has ever happened to me. From our random late-night talks to the way you handle my mood swings and still look at me like I’m your favorite person — you make everything feel lighter, warmer, and so much better.",
+      "As you step into 21, I just want you to know how proud I am of the person you are becoming. You deserve every bit of success, peace, and happiness this year brings. Keep being my strong, goofy, slightly dramatic Sherrr — and never forget that no matter what happens, you always have me in your corner, cheering the loudest for you.",
+      "Thank you for being my peace, my laughter, and my home. I love you more than words on a screen could ever say.",
     ],
-    signOff: "Always yours, Yukti ♥",
+    signOff: "Forever yours, Yukti ♥",
     nextButtonText: "One Last Thing →",
   },
 
@@ -180,12 +180,13 @@ window.BDAY_CONFIG = {
   finale: {
     enabled: true,
     certificateTag: "OFFICIAL BIRTHDAY CERTIFICATE",
-    hypeTitle: "Birthday Boy • My Favorite Person of The Year ♥",
+    certificateName: "Harsh (Sherrr)",
+    hypeTitle: "Birthday Boy • Yukti’s Forever Favorite ♥",
     message:
-      "Happy 21st, Harsh! Wishing you the brightest year ahead — celebrate big today ♥",
-    senderSignOff: "Made with love by Yukti",
-    fireworksButtonText: "Fireworks Again 🎆",
-    replayButtonText: "Replay Experience ↺",
+      "Happy 21st, Sherrr! Wishing you the brightest year ahead — celebrate big today ♥",
+    senderSignOff: "Made with all my love, Yukti",
+    fireworksButtonText: "Celebrate Again 🎆",
+    replayButtonText: "Relive The Surprise ↺",
     studioCredit: {
       show: true,
       text: "Made with ♥ by The Webcode Studio",

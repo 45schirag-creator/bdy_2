@@ -19,6 +19,7 @@
   let currentIdx = 0;
   let audioCtrl = null;
   let resetFns = [];
+  let onPhotosEnter = null;
 
   // --------------------------------------------------------------------------
   // 1. THEME & BOKEH BACKGROUND
@@ -249,6 +250,10 @@
 
     renderStoryProgress();
     if (activeEl) animateStageEntrance(activeEl);
+
+    if (key === "photos" && typeof onPhotosEnter === "function") {
+      onPhotosEnter();
+    }
 
     if (key === "finale") {
       setTimeout(() => fireFireworks(), 260);
@@ -610,7 +615,16 @@
 
     const deck = $("polaroid-deck");
     const counter = $("deck-counter");
+    const flipHint = $("flip-hint-pill");
     let activeIdx = 0;
+    let peekedOnce = false;
+
+    const syncFlipHint = (isFlipped) => {
+      if (!flipHint) return;
+      flipHint.textContent = isFlipped
+        ? "↻ Tap to flip back"
+        : "↻ Tap photo to read secret note";
+    };
 
     const cards = items.map((item) => {
       const card = document.createElement("div");
@@ -675,7 +689,8 @@
 
       card.addEventListener("click", () => {
         if (card.getAttribute("data-pos") === "active") {
-          card.classList.toggle("is-flipped");
+          const flipped = card.classList.toggle("is-flipped");
+          syncFlipHint(flipped);
         }
       });
 
@@ -695,6 +710,29 @@
         else card.setAttribute("data-pos", "hidden");
       });
       counter.textContent = `${activeIdx + 1} / ${total}`;
+      syncFlipHint(false);
+    };
+
+    onPhotosEnter = () => {
+      if (peekedOnce || !hasGSAP() || !cards[0]) return;
+      peekedOnce = true;
+      const inner = cards[0].querySelector(".polaroid-inner");
+      if (!inner) return;
+      inner.classList.add("is-peeking");
+      window.gsap
+        .timeline({
+          delay: 0.48,
+          onComplete: () => {
+            window.gsap.set(inner, { clearProps: "transform" });
+            inner.classList.remove("is-peeking");
+          },
+        })
+        .to(inner, { rotationY: 10, duration: 0.32, ease: "power2.out" })
+        .to(inner, {
+          rotationY: 0,
+          duration: 0.52,
+          ease: "elastic.out(1, 0.55)",
+        });
     };
 
     const step = (delta) => {
@@ -909,7 +947,11 @@
     $("cert-tag").textContent = hasText(f.certificateTag)
       ? f.certificateTag.trim()
       : "OFFICIAL BIRTHDAY CERTIFICATE";
-    $("cert-name").textContent = hasText(r.name) ? r.name.trim() : "You";
+    $("cert-name").textContent = hasText(f.certificateName)
+      ? f.certificateName.trim()
+      : hasText(r.name)
+      ? r.name.trim()
+      : "You";
     $("cert-hype").textContent = hasText(f.hypeTitle)
       ? f.hypeTitle.trim()
       : "Birthday Queen";
