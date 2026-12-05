@@ -29,8 +29,8 @@ window.BDAY_CONFIG = {
    */
   countdown: {
     enabled: true,
-    targetDateISO: "2026-12-06T00:00:00+05:30",
-    showZeroTimerOnUnlock: true,
+    targetDateISO: "2026-12-05T13:00:00+05:30",
+    showZeroTimerOnUnlock: false,
     lockedBadge: "JUST FOR YOU ♥",
     lockedTitle: "Almost Your Day, Sherrr ♥",
     lockedSubtitle: "Counting down every second until you turn 21...",
