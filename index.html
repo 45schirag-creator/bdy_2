@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight-neon-rose">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Happy Birthday — Your Surprise Awaits 🎉</title>
+    <meta
+      name="description"
+      content="An interactive, story-style birthday surprise built just for you."
+    />
+
+    <!-- Google Fonts: Playfair Display, Dancing Script, Syne, Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Multi-Layer Animated Aurora Mesh + Floating Bokeh Sparkles -->
+    <div class="aurora-bg" aria-hidden="true">
+      <div class="aurora-blob blob-1"></div>
+      <div class="aurora-blob blob-2"></div>
+      <div class="aurora-blob blob-3"></div>
+      <div id="bokeh-layer" class="bokeh-layer"></div>
+    </div>
+
+    <!-- Locked 100dvh App Shell -->
+    <div class="app-shell">
+      <!-- TOP HUD: Instagram-Story Segmented Progress Bar + Back + Spotify Pill -->
+      <header class="top-hud">
+        <!-- Segmented Story Progress Bar -->
+        <div
+          id="story-progress"
+          class="story-progress"
+          role="progressbar"
+          aria-label="Surprise progress"
+        ></div>
+
+        <!-- Controls Row -->
+        <div class="hud-row">
+          <div class="hud-left">
+            <button
+              id="back-btn"
+              class="hud-back-btn"
+              type="button"
+              aria-label="Previous stage"
+              hidden
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                width="15"
+                height="15"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15 18l-6-6 6-6"
+                />
+              </svg>
+              <span>Back</span>
+            </button>
+          </div>
+
+          <div class="hud-right">
+            <!-- Spotify-Style Floating Music Pill -->
+            <aside
+              id="audio-player"
+              class="spotify-pill"
+              hidden
+              aria-label="Music player"
+            >
+              <button
+                id="audio-toggle"
+                class="vinyl-btn"
+                type="button"
+                aria-label="Play music"
+                aria-pressed="false"
+              >
+                <span class="vinyl-disc" aria-hidden="true">
+                  <span class="vinyl-center"></span>
+                </span>
+                <span class="play-badge" aria-hidden="true">▶</span>
+              </button>
+
+              <div class="spotify-meta">
+                <span id="audio-track" class="spotify-track"></span>
+                <span id="audio-artist" class="spotify-artist"></span>
+              </div>
+
+              <div class="eq-bars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </header>
+
+      <!-- STAGE VIEWPORT -->
+      <main id="stage-viewport" class="stage-viewport">
+        <!-- ================================================================
+             STAGE 1: LIVE CALENDAR COUNTDOWN + DRAMATIC UNLOCK
+             ================================================================ -->
+        <section
+          id="stage-countdown"
+          class="stage"
+          data-stage-key="countdown"
+          aria-label="Birthday countdown"
+          hidden
+        >
+          <div class="stage-inner stage-center">
+            <span id="cd-badge" class="glow-badge"></span>
+
+            <!-- Glowing 3D Gift Box (Shown when unlocked) -->
+            <div id="gift-box-anim" class="gift-box-wrap" hidden aria-hidden="true">
+              <div class="gift-box-glow"></div>
+              <div class="gift-box">
+                <div class="gift-lid">
+                  <div class="gift-bow"></div>
+                </div>
+                <div class="gift-base">
+                  <div class="gift-ribbon-v"></div>
+                </div>
+              </div>
+            </div>
+
+            <h1 id="cd-title" class="hero-display"></h1>
+            <p id="cd-subtitle" class="stage-subtitle"></p>
+
+            <!-- Flip-Style Countdown Cards -->
+            <div id="cd-timer-grid" class="flip-countdown">
+              <div class="flip-card glass-card">
+                <span id="cd-days" class="flip-num">00</span>
+                <span class="flip-label">Days</span>
+              </div>
+              <div class="flip-card glass-card">
+                <span id="cd-hours" class="flip-num">00</span>
+                <span class="flip-label">Hours</span>
+              </div>
+              <div class="flip-card glass-card">
+                <span id="cd-minutes" class="flip-num">00</span>
+                <span class="flip-label">Mins</span>
+              </div>
+              <div class="flip-card glass-card">
+                <span id="cd-seconds" class="flip-num">00</span>
+                <span class="flip-label">Secs</span>
+              </div>
+            </div>
+
+            <div class="stage-actions">
+              <button
+                id="cd-locked-btn"
+                class="btn-locked"
+                type="button"
+                disabled
+                hidden
+              ></button>
+              <button
+                id="cd-proceed-btn"
+                class="btn-gradient btn-pulse"
+                type="button"
+                hidden
+              ></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             STAGE 2: MAIN CHARACTER ENTRY + INTERACTIVE CAKE & CANDLES
+             ================================================================ -->
+        <section
+          id="stage-reveal"
+          class="stage"
+          data-stage-key="reveal"
+          aria-label="Main character birthday reveal"
+          hidden
+        >
+          <div class="stage-inner stage-center">
+            <span id="reveal-milestone" class="glow-badge" hidden></span>
+
+            <h2 class="reveal-heading">
+              Happy Birthday,<br />
+              <span id="reveal-name" class="gradient-text"></span>
+              <span id="reveal-nickname" class="script-nick" hidden></span>
+            </h2>
+
+            <p id="reveal-tagline" class="stage-subtitle compact-sub"></p>
+
+            <!-- Interactive Layered Cake + Floating Balloons -->
+            <div id="cake-moment-box" class="cake-stage" hidden>
+              <div class="cake-float-balloons" aria-hidden="true">
+                <span class="mini-balloon b-left">🎈</span>
+                <span class="mini-balloon b-right">✨</span>
+              </div>
+
+              <div id="cake-graphic" class="cake-graphic" aria-hidden="true">
+                <div class="candles-row">
+                  <div class="cake-candle">
+                    <div class="c-flame"></div>
+                    <div class="c-smoke"><span></span><span></span></div>
+                    <div class="c-stick"></div>
+                  </div>
+                  <div class="cake-candle">
+                    <div class="c-flame"></div>
+                    <div class="c-smoke"><span></span><span></span></div>
+                    <div class="c-stick"></div>
+                  </div>
+                  <div class="cake-candle">
+                    <div class="c-flame"></div>
+                    <div class="c-smoke"><span></span><span></span></div>
+                    <div class="c-stick"></div>
+                  </div>
+                </div>
+                <div class="cake-top-tier">
+                  <div class="cake-icing"></div>
+                </div>
+                <div class="cake-bottom-tier">
+                  <div class="cake-sprinkles"></div>
+                </div>
+                <div class="cake-stand"></div>
+              </div>
+
+              <button
+                id="blow-candles-btn"
+                class="btn-gradient"
+                type="button"
+              ></button>
+
+              <div id="after-blow-box" class="after-blow-card glass-card" hidden>
+                <p id="after-blow-quote"></p>
+              </div>
+            </div>
+
+            <div class="stage-actions">
+              <button
+                id="reveal-next-btn"
+                class="btn-gradient"
+                type="button"
+                hidden
+              ></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             STAGE 3: POP THE BALLOONS MINI-GAME ("REASONS YOU'RE ICONIC")
+             ================================================================ -->
+        <section
+          id="stage-reasons"
+          class="stage"
+          data-stage-key="reasons"
+          aria-label="Pop the balloons mini-game"
+          hidden
+        >
+          <div class="stage-inner stage-reasons-layout">
+            <div class="stage-head">
+              <span id="reasons-kicker" class="section-kicker"></span>
+              <h2 id="reasons-title" class="section-title"></h2>
+              <div class="pop-status-row">
+                <span id="pop-progress" class="pop-counter">0 / 5 Popped ✨</span>
+                <button id="reasons-skip-btn" class="skip-link" type="button">
+                  Skip →
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Floating Balloons -->
+            <div id="balloon-arena" class="balloon-arena"></div>
+
+            <!-- Popped Compliments Reveal Zone -->
+            <div id="revealed-reasons" class="revealed-reasons"></div>
+
+            <div class="stage-actions compact-actions">
+              <p id="all-popped-msg" class="all-popped-msg" hidden></p>
+              <button
+                id="reasons-next-btn"
+                class="btn-gradient"
+                type="button"
+                hidden
+              ></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             STAGE 4: 3D FLIP & SWIPEABLE POLAROID MEMORY DECK
+             ================================================================ -->
+        <section
+          id="stage-photos"
+          class="stage"
+          data-stage-key="photos"
+          aria-label="Polaroid photo memories"
+          hidden
+        >
+          <div class="stage-inner stage-deck-layout">
+            <div class="stage-head">
+              <span id="photos-kicker" class="section-kicker"></span>
+              <h2 id="photos-title" class="section-title"></h2>
+              <p class="deck-hint">Tap photo to flip • Swipe for next</p>
+            </div>
+
+            <div id="polaroid-deck" class="polaroid-deck"></div>
+
+            <div class="deck-controls">
+              <button
+                id="deck-prev"
+                class="circle-nav-btn"
+                type="button"
+                aria-label="Previous photo"
+              >
+                &#8249;
+              </button>
+              <span id="deck-counter" class="deck-counter">1 / 5</span>
+              <button
+                id="deck-next"
+                class="circle-nav-btn"
+                type="button"
+                aria-label="Next photo"
+              >
+                &#8250;
+              </button>
+            </div>
+
+            <div class="stage-actions compact-actions">
+              <button id="photos-next-btn" class="btn-gradient" type="button"></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             STAGE 5: SEALED LUXURY ENVELOPE (PERSONAL LETTER)
+             ================================================================ -->
+        <section
+          id="stage-letter"
+          class="stage"
+          data-stage-key="letter"
+          aria-label="Personal birthday letter"
+          hidden
+        >
+          <div class="stage-inner stage-letter-layout">
+            <!-- Sealed Envelope -->
+            <div id="envelope-view" class="envelope-stage">
+              <div class="luxury-envelope glass-card">
+                <div class="env-flap" aria-hidden="true"></div>
+                <div class="env-content">
+                  <span id="envelope-badge" class="glow-badge small-badge"></span>
+                  <h2 id="envelope-label" class="envelope-name"></h2>
+                  <button
+                    id="unseal-btn"
+                    class="wax-seal-btn"
+                    type="button"
+                    aria-label="Tap to unseal letter"
+                  >
+                    <span class="wax-seal-orb">♥</span>
+                    <span class="wax-seal-label">Tap To Break Seal</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Unsealed Letter Card (Internal scroll if long) -->
+            <div id="letter-view" class="letter-stage" hidden>
+              <article class="letter-card glass-card">
+                <div class="letter-scroll">
+                  <span class="letter-star" aria-hidden="true">✦</span>
+                  <h2 id="letter-title" class="letter-heading"></h2>
+                  <div id="letter-paragraphs" class="letter-body"></div>
+                  <p id="letter-signoff" class="letter-signoff"></p>
+                </div>
+              </article>
+
+              <div class="stage-actions compact-actions">
+                <button id="letter-next-btn" class="btn-gradient" type="button"></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             STAGE 6: FRIENDS WISHES + INSTA-STORY READY FINALE CERTIFICATE
+             ================================================================ -->
+        <section
+          id="stage-finale"
+          class="stage"
+          data-stage-key="finale"
+          aria-label="Friends wishes and birthday certificate"
+          hidden
+        >
+          <div class="stage-inner stage-finale-layout">
+            <!-- Optional Swipeable Squad Wishes -->
+            <div id="wishes-block" class="wishes-block" hidden>
+              <div id="wish-carousel" class="wish-carousel"></div>
+              <div class="deck-controls compact-controls">
+                <button
+                  id="wish-prev"
+                  class="circle-nav-btn small-nav"
+                  type="button"
+                  aria-label="Previous wish"
+                >
+                  &#8249;
+                </button>
+                <span id="wish-counter" class="deck-counter">1 / 1</span>
+                <button
+                  id="wish-next"
+                  class="circle-nav-btn small-nav"
+                  type="button"
+                  aria-label="Next wish"
+                >
+                  &#8250;
+                </button>
+              </div>
+            </div>
+
+            <!-- Shareable Insta-Story Birthday Certificate Card -->
+            <div id="certificate-card" class="certificate-card glass-card">
+              <div class="cert-ribbon" aria-hidden="true">👑</div>
+              <span id="cert-tag" class="cert-tag"></span>
+              <h2 id="cert-name" class="cert-name"></h2>
+              <p id="cert-hype" class="cert-hype"></p>
+              <p id="cert-msg" class="cert-msg"></p>
+              <div class="cert-footer-line">
+                <span id="cert-sender" class="cert-sender"></span>
+              </div>
+            </div>
+
+            <!-- Finale CTA Buttons -->
+            <div class="finale-actions">
+              <button id="fireworks-btn" class="btn-gradient btn-pulse" type="button"></button>
+              <button id="replay-btn" class="btn-glass" type="button"></button>
+            </div>
+
+            <!-- Studio Credit -->
+            <p id="studio-credit" class="studio-credit" hidden>
+              <a
+                id="studio-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              ></a>
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Lightweight CDN Libraries: GSAP 3 + canvas-confetti -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <!-- Decoupled Client Config & Application Controller -->
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
