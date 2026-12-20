@@ -1,65 +1,62 @@
 /**
  * ============================================================================
- * CELEBRATION EDITION — INTERACTIVE BIRTHDAY GIFT TEMPLATE CONFIG
- * ============================================================================
- * Finalized for Harsh ("Sherrr")'s 21st Birthday — From Yukti ♥
+ * CELEBRATION EDITION — INTERACTIVE BIRTHDAY GIFT WEBSITE TEMPLATE CONFIG
  * ============================================================================
  */
 
 window.BDAY_CONFIG = {
   /**
    * 1. VISUAL THEME PRESET
-   * Options: "midnight-neon-rose" | "sunset-peach" | "cyber-party"
    */
-  theme: "midnight-neon-rose",
+  theme: "sunset-peach",
 
   /**
-   * 2. RECIPIENT DETAILS (Used across Reveal, Envelope, and Finale Certificate)
+   * 2. RECIPIENT DETAILS
    */
   recipient: {
-    name: "Harsh",
-    nickname: "Sherrr",
-    ageOrMilestone: "LEVEL 21 UNLOCKED 👑",
+    name: "Tanisha",
+    nickname: "",
+    ageOrMilestone: "LEVEL 17 UNLOCKED ✨",
     heroTagline:
-      "My favorite person, my safest place, and the best part of every single day.",
+      "To an amazing friend who brings the best laughs, good vibes, and unforgettable memories everywhere.",
   },
 
   /**
-   * 3. STAGE 1 — LIVE CALENDAR COUNTDOWN & DRAMATIC UNLOCK
+   * 3. STAGE 1 — LIVE CALENDAR COUNTDOWN & UNLOCK
    */
   countdown: {
     enabled: true,
-    targetDateISO: "2026-12-05T13:00:00+05:30",
-    showZeroTimerOnUnlock: false,
-    lockedBadge: "JUST FOR YOU ♥",
-    lockedTitle: "Almost Your Day, Sherrr ♥",
-    lockedSubtitle: "Counting down every second until you turn 21...",
-    lockedButtonText: "Unlocks at 12:00 AM ⏳",
-    unlockedBadge: "6TH DECEMBER • IT'S FINALLY TIME ✨",
-    unlockedTitle: "Happy 21st Birthday, My Sherrr ♥",
+    targetDateISO: "2026-12-20T00:00:00+05:30",
+    showZeroTimerOnUnlock: true,
+    lockedBadge: "BIRTHDAY SURPRISE 🔒",
+    lockedTitle: "Hold On, Tanisha...",
+    lockedSubtitle: "Something fun unlocks the second the clock hits zero.",
+    lockedButtonText: "Unlocks at Midnight ⏳",
+    unlockedBadge: "IT’S 20 DECEMBER 2026 ✨",
+    unlockedTitle: "Happy 17th Birthday, Tanisha! 🎉",
     unlockedSubtitle:
-      "Turn up the volume — Yukti made a little world just for you.",
-    proceedButtonText: "Unlock Your Surprise ♥",
+      "Your friend Chirag put together a little birthday surprise just for you.",
+    proceedButtonText: "Open Your Surprise 🎉",
   },
 
   /**
-   * 4. AUDIO SETUP (Spotify-Style Floating Pill + Auto-Starts on Stage 1 Unlock)
+   * 4. AUDIO SETUP (Spotify-Style Floating Pill + Slows on Cake Slide)
    */
   audio: {
     enabled: true,
-    trackTitle: "Barsaat",
-    artistName: "For My Sherrr ♥",
-    audioUrl: "./assets/Lover.mp3/Barsaat.mp3",
+    trackTitle: "Saude Bazi (Instrumental)",
+    artistName: "Chirag's Mix",
+    audioUrl: "./Asset/Song/Saude%20Bazi%20-%20Instrumental%20_%20Bgm.mp3",
   },
 
   /**
-   * 5. STAGE 2 — INTERACTIVE CAKE & CANDLE WISH MOMENT
+   * 5. STAGE 2 — INTERACTIVE CAKE & CANDLE BLOW-OUT MOMENT
    */
   cakeMoment: {
     enabled: true,
-    promptText: "Close your eyes, make a wish & blow the candles, Sherrr 🎂",
+    promptText: "Or Tap To Blow 🎂",
     afterBlowQuote:
-      "Whatever you just wished for, Harsh — I hope it comes true, and I get to be right beside you for all of it ♥",
+      "Wish locked in! Happy 17th, Tanisha — may this year bring you endless laughs, good vibes, and everything you’ve been hoping for! ✨",
     nextButtonText: "Next Surprise →",
   },
 
@@ -69,105 +66,81 @@ window.BDAY_CONFIG = {
   reasons: {
     enabled: true,
     kicker: "Mini-Game • Tap Every Balloon",
-    sectionTitle: "5 Reasons I'm Obsessed With You",
+    sectionTitle: "5 Reasons You’re An Awesome Friend",
     items: [
       {
         label: "1",
-        text: "My Favorite Notification 📱♥",
+        text: "Always Brings The Best Vibes ✨",
         color: "#ff4d8d",
       },
       {
         label: "2",
-        text: "My Sherrr, My Safest Place 🦁✨",
+        text: "Best Laughs & Random Jokes 😂",
         color: "#ffd166",
       },
       {
         label: "3",
-        text: "Best Hugs & 2 AM Comfort Person 🌙",
+        text: "Super Fun To Hang Out With 🎉",
         color: "#a855f7",
       },
       {
         label: "4",
-        text: "Effortlessly Handsome (Always) 🔥",
+        text: "Always There When It Counts 🙌",
         color: "#38bdf8",
       },
       {
         label: "5",
-        text: "My Forever Favorite Human 💍♥",
+        text: "Officially 17 & Unstoppable 🚀",
         color: "#fb7185",
       },
     ],
-    allPoppedMessage: "All 5 popped! Every single one is true ♥",
-    nextButtonText: "See Our Memories →",
+    allPoppedMessage: "All 5 popped! Best friend energy confirmed. 🔥",
+    nextButtonText: "Read Your Birthday Note →",
   },
 
   /**
-   * 7. STAGE 4 — 3D FLIP & SWIPEABLE POLAROID MEMORY DECK
+   * 7. STAGE 4 — POLAROID MEMORY DECK (Disabled as requested)
    */
   photos: {
-    enabled: true,
-    kicker: "Our Moments",
-    sectionTitle: "Our Polaroid Vault",
-    items: [
-      {
-        imageUrl: "./assets/pics/WhatsApp Image 2026-12-05 at 21.49.45 (1).jpeg",
-        dateTag: "My Favorite Smile",
-        caption: "One look at you and my whole mood resets ♥",
-        secretNote:
-          "You don’t even realize how effortlessly you make my worst days better, Sherrr.",
-      },
-      {
-        imageUrl: "./assets/pics/WhatsApp Image 2026-12-05 at 21.49.45.jpeg",
-        dateTag: "Us Against The World",
-        caption: "Exactly where I always want to be ✨",
-        secretNote:
-          "No matter how chaotic life gets, being with you always feels like home.",
-      },
-      {
-        imageUrl: "./assets/pics/WhatsApp Image 2026-12-05 at 21.49.46.jpeg",
-        dateTag: "Main Character",
-        caption: "21 looks dangerously good on you 🔥",
-        secretNote:
-          "Still can’t get over how lucky I am to call you mine, Harsh.",
-      },
-      {
-        imageUrl: "./assets/pics/WhatsApp Image 2026-12-05 at 21.49.47 (1).jpeg",
-        dateTag: "Core Memory",
-        caption: "Some moments I wish I could pause forever 🌙",
-        secretNote:
-          "Every little memory with you is my favorite chapter.",
-      },
-      {
-        imageUrl: "./assets/pics/WhatsApp Image 2026-12-05 at 21.49.47.jpeg",
-        dateTag: "Forever Vibe",
-        caption: "Here’s to 21 and a hundred more together ♥",
-        secretNote:
-          "Thank you for loving me the way you do. Always yours — Yukti.",
-      },
-    ],
-    nextButtonText: "Open Secret Letter →",
+    enabled: false,
+    kicker: "",
+    sectionTitle: "",
+    items: [],
+    nextButtonText: "",
   },
 
   /**
-   * 8. STAGE 5 — SEALED LUXURY ENVELOPE (Personal Letter)
+   * 7B. STAGE 5 — SPECIAL MOMENT VIDEO (Disabled)
+   */
+  specialMoment: {
+    enabled: false,
+    badge: "",
+    title: "",
+    subtitle: "",
+    videoUrl: "",
+    nextButtonText: "",
+  },
+
+  /**
+   * 8. STAGE 6 — SEALED ENVELOPE (Friendly Birthday Letter)
    */
   letter: {
     enabled: true,
-    envelopeBadge: "PRIVATE LETTER",
-    envelopeLabel: "For My Sherrr ♥",
-    title: "To My Favorite Human, Harsh",
+    envelopeBadge: "BIRTHDAY NOTE",
+    envelopeLabel: "For Tanisha",
+    title: "Happy 17th Birthday, Tanisha!",
     paragraphs: [
-      "Happy 21st Birthday, Sherrr ♥",
-      "I don't say this enough, but having you in my life is genuinely the best thing that has ever happened to me. From our random late-night talks to the way you handle my mood swings and still look at me like I’m your favorite person — you make everything feel lighter, warmer, and so much better.",
-      "As you step into 21, I just want you to know how proud I am of the person you are becoming. You deserve every bit of success, peace, and happiness this year brings. Keep being my strong, goofy, slightly dramatic Sherrr — and never forget that no matter what happens, you always have me in your corner, cheering the loudest for you.",
-      "Thank you for being my peace, my laughter, and my home. I love you more than words on a screen could ever say.",
+      "Hey Tanisha,",
+      "Happy 17th Birthday! Wanted to do something a little more fun than a regular birthday text, so here’s a mini surprise just for you.",
+      "Thank you for being such a great friend—from all the random laughs and fun conversations to just making ordinary days way better.",
+      "Hope 17 brings you tons of happiness, awesome memories, and everything you’ve been wishing for. Have the best day ever!",
     ],
-    signOff: "Forever yours, Yukti ♥",
+    signOff: "Your friend, Chirag ✨",
     nextButtonText: "One Last Thing →",
   },
 
   /**
-   * 9. STAGE 6A — FRIENDS & SQUAD WISHES CAROUSEL (Disabled)
+   * 9. STAGE 7A — WISHES CAROUSEL (Disabled so finale focuses on Chirag's gift)
    */
   wishes: {
     enabled: false,
@@ -175,21 +148,21 @@ window.BDAY_CONFIG = {
   },
 
   /**
-   * 10. STAGE 6B — INSTA-STORY READY FINALE CERTIFICATE CARD
+   * 10. STAGE 7B — INSTA-STORY READY FINALE CERTIFICATE CARD
    */
   finale: {
     enabled: true,
-    certificateTag: "OFFICIAL BIRTHDAY CERTIFICATE",
-    certificateName: "Harsh (Sherrr)",
-    hypeTitle: "Birthday Boy • Yukti’s Forever Favorite ♥",
+    certificateTag: "OFFICIAL 17TH BIRTHDAY CERTIFICATE",
+    certificateName: "Tanisha",
+    hypeTitle: "17 & Thriving • Best Friend Vibes Only 🎉",
     message:
-      "Happy 21st, Sherrr! Wishing you the brightest year ahead — celebrate big today ♥",
-    senderSignOff: "Made with all my love, Yukti",
+      "Screenshot this for your story and have the best 17th birthday ever! 🎂✨",
+    senderSignOff: "From your friend, Chirag",
     fireworksButtonText: "Celebrate Again 🎆",
-    replayButtonText: "Relive The Surprise ↺",
+    replayButtonText: "Replay Experience ↺",
     studioCredit: {
-      show: true,
-      text: "Made with ♥ by The Webcode Studio",
+      show: false,
+      text: "",
       url: "#",
     },
   },

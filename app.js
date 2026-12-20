@@ -20,6 +20,7 @@
   let audioCtrl = null;
   let resetFns = [];
   let onPhotosEnter = null;
+  let onVideoLeave = null;
 
   // --------------------------------------------------------------------------
   // 1. THEME & BOKEH BACKGROUND
@@ -184,16 +185,29 @@
         });
     };
 
+    const pause = () => {
+      if (!bgAudio.paused) {
+        bgAudio.pause();
+        setPlayingUI(false);
+      }
+    };
+
+    const isPlaying = () => !bgAudio.paused;
+
+    const setTempoAndVolume = (rate = 1.0, vol = 0.8) => {
+      bgAudio.playbackRate = rate;
+      bgAudio.volume = vol;
+    };
+
     toggleBtn.addEventListener("click", () => {
       if (bgAudio.paused) {
         start(true);
       } else {
-        bgAudio.pause();
-        setPlayingUI(false);
+        pause();
       }
     });
 
-    return { start };
+    return { start, pause, isPlaying, setTempoAndVolume };
   }
 
   // --------------------------------------------------------------------------
@@ -219,7 +233,7 @@
   function animateStageEntrance(stageEl) {
     if (!hasGSAP()) return;
     const targets = stageEl.querySelectorAll(
-      ".glow-badge, .gift-box-wrap, .hero-display, .reveal-heading, .section-title, .stage-subtitle, .flip-countdown, .cake-stage, .balloon-arena, .polaroid-deck, .luxury-envelope, .certificate-card, .stage-actions, .finale-actions"
+      ".glow-badge, .gift-box-wrap, .hero-display, .reveal-heading, .section-title, .stage-subtitle, .flip-countdown, .cake-stage, .balloon-arena, .polaroid-deck, .video-glass-frame, .luxury-envelope, .certificate-card, .stage-actions, .finale-actions"
     );
     window.gsap.fromTo(
       targets,
@@ -238,8 +252,22 @@
 
   function goToStage(index) {
     if (index < 0 || index >= activeStages.length) return;
+    const prevKey = activeStages[currentIdx];
     currentIdx = index;
     const key = activeStages[currentIdx];
+
+    if (prevKey === "video" && key !== "video" && typeof onVideoLeave === "function") {
+      onVideoLeave();
+    }
+
+    if (audioCtrl && typeof audioCtrl.setTempoAndVolume === "function") {
+      if (key === "reveal") {
+        audioCtrl.setTempoAndVolume(0.86, 0.45);
+      } else {
+        audioCtrl.setTempoAndVolume(1.0, 0.8);
+      }
+    }
+
     let activeEl = null;
 
     document.querySelectorAll(".stage").forEach((el) => {
@@ -396,7 +424,10 @@
     const cm = cfg.cakeMoment || {};
     const cakeBox = $("cake-moment-box");
     const cakeGraphic = $("cake-graphic");
+    const blowActions = $("cake-blow-actions");
     const blowBtn = $("blow-candles-btn");
+    const micBtn = $("mic-blow-btn");
+    const micStatus = $("mic-status");
     const afterBox = $("after-blow-box");
     const afterQuote = $("after-blow-quote");
     const nextBtn = $("reveal-next-btn");
@@ -417,16 +448,42 @@
         : "Wish sealed! Happy Birthday! ✨";
 
       let blown = false;
-      blowBtn.addEventListener("click", (e) => {
+      let micStream = null;
+      let micCtx = null;
+      let micRaf = 0;
+
+      function stopMic() {
+        if (micRaf) {
+          cancelAnimationFrame(micRaf);
+          micRaf = 0;
+        }
+        if (micStream) {
+          micStream.getTracks().forEach((t) => t.stop());
+          micStream = null;
+        }
+        if (micCtx) {
+          micCtx.close().catch(() => {});
+          micCtx = null;
+        }
+        micBtn.disabled = false;
+        micBtn.textContent = "Blow Into Mic 💨🎤";
+      }
+
+      function extinguishCandles(clientX, clientY) {
         if (blown) return;
         blown = true;
+        stopMic();
+        cakeGraphic.classList.remove("is-flickering");
         cakeGraphic.classList.add("is-blown");
-        blowBtn.hidden = true;
+        blowActions.hidden = true;
+        micStatus.hidden = true;
         afterBox.hidden = false;
         if (hasMore()) nextBtn.hidden = false;
 
-        fireBurstAt(e.clientX, e.clientY);
-        setTimeout(() => fireDualCannons(), 180);
+        setTimeout(() => {
+          fireBurstAt(clientX, clientY);
+          setTimeout(() => fireDualCannons(), 180);
+        }, 320);
 
         if (hasGSAP()) {
           window.gsap.fromTo(
@@ -442,12 +499,83 @@
             }
           );
         }
+      }
+
+      blowBtn.addEventListener("click", (e) => {
+        extinguishCandles(e.clientX, e.clientY);
+      });
+
+      micBtn.addEventListener("click", async () => {
+        if (blown || micStream) return;
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          micStatus.textContent = "Mic not supported here — tap the button above! 🎂";
+          micStatus.hidden = false;
+          return;
+        }
+
+        try {
+          micBtn.disabled = true;
+          micBtn.textContent = "Listening... 💨";
+          micStatus.textContent = "Blow into your mic to extinguish the candles!";
+          micStatus.hidden = false;
+
+          micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          micCtx = new AudioCtx();
+          const source = micCtx.createMediaStreamSource(micStream);
+          const analyser = micCtx.createAnalyser();
+          analyser.fftSize = 256;
+          source.connect(analyser);
+
+          const data = new Uint8Array(analyser.frequencyBinCount);
+          let blowFrames = 0;
+
+          const checkBlow = () => {
+            if (blown || !micStream) return;
+            analyser.getByteFrequencyData(data);
+            // Average low-to-mid frequency energy where blowing wind sits
+            let sum = 0;
+            const bins = Math.min(24, data.length);
+            for (let i = 0; i < bins; i++) sum += data[i];
+            const avg = sum / bins;
+
+            if (avg > 26 && !blown) {
+              cakeGraphic.classList.add("is-flickering");
+            } else {
+              cakeGraphic.classList.remove("is-flickering");
+            }
+
+            if (avg > 45) {
+              blowFrames++;
+              if (blowFrames >= 4) {
+                const rect = cakeGraphic.getBoundingClientRect();
+                extinguishCandles(
+                  rect.left + rect.width / 2,
+                  rect.top + rect.height / 3
+                );
+                return;
+              }
+            } else {
+              blowFrames = Math.max(0, blowFrames - 1);
+            }
+            micRaf = requestAnimationFrame(checkBlow);
+          };
+
+          micRaf = requestAnimationFrame(checkBlow);
+        } catch (_err) {
+          stopMic();
+          micStatus.textContent = "Mic permission denied — tap the button above to blow! 🎂";
+          micStatus.hidden = false;
+        }
       });
 
       resetFns.push(() => {
         blown = false;
+        stopMic();
+        cakeGraphic.classList.remove("is-flickering");
         cakeGraphic.classList.remove("is-blown");
-        blowBtn.hidden = false;
+        blowActions.hidden = false;
+        micStatus.hidden = true;
         afterBox.hidden = true;
         nextBtn.hidden = true;
       });
@@ -771,6 +899,72 @@
   }
 
   // --------------------------------------------------------------------------
+  // 8B. STAGE 5 — SPECIAL MOMENT VIDEO (WITH SMART AUDIO SYNC)
+  // --------------------------------------------------------------------------
+  function setupSpecialVideo() {
+    const sm = cfg.specialMoment || {};
+    if (!sm.enabled || !hasText(sm.videoUrl)) return false;
+
+    $("stage-video").hidden = false;
+    $("video-badge").textContent = hasText(sm.badge)
+      ? sm.badge.trim()
+      : "SPECIAL MOMENT ✨";
+    $("video-title").textContent = hasText(sm.title)
+      ? sm.title.trim()
+      : "A Favorite Moment";
+
+    const subEl = $("video-subtitle");
+    if (hasText(sm.subtitle)) {
+      subEl.textContent = sm.subtitle.trim();
+    } else {
+      subEl.hidden = true;
+    }
+
+    $("video-next-btn").textContent = hasText(sm.nextButtonText)
+      ? sm.nextButtonText.trim()
+      : "Continue →";
+
+    const videoEl = $("special-video");
+    videoEl.src = sm.videoUrl.trim();
+
+    let wasMusicPlaying = false;
+
+    const resumeBgMusic = () => {
+      if (wasMusicPlaying && audioCtrl) {
+        wasMusicPlaying = false;
+        audioCtrl.start(false);
+      }
+    };
+
+    videoEl.addEventListener("play", () => {
+      if (audioCtrl && audioCtrl.isPlaying()) {
+        wasMusicPlaying = true;
+        audioCtrl.pause();
+      }
+    });
+
+    videoEl.addEventListener("pause", resumeBgMusic);
+    videoEl.addEventListener("ended", resumeBgMusic);
+
+    onVideoLeave = () => {
+      if (!videoEl.paused) {
+        videoEl.pause();
+      } else {
+        resumeBgMusic();
+      }
+    };
+
+    resetFns.push(() => {
+      if (!videoEl.paused) videoEl.pause();
+      videoEl.currentTime = 0;
+      wasMusicPlaying = false;
+    });
+
+    $("video-next-btn").addEventListener("click", nextStage);
+    return true;
+  }
+
+  // --------------------------------------------------------------------------
   // 9. STAGE 5 — SEALED LUXURY ENVELOPE (PERSONAL LETTER)
   // --------------------------------------------------------------------------
   function setupLetter() {
@@ -996,6 +1190,7 @@
     if (setupReveal()) activeStages.push("reveal");
     if (setupReasons()) activeStages.push("reasons");
     if (setupPhotos()) activeStages.push("photos");
+    if (setupSpecialVideo()) activeStages.push("video");
     if (setupLetter()) activeStages.push("letter");
     if (setupFinale()) activeStages.push("finale");
 

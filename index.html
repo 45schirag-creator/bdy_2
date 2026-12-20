@@ -20,7 +20,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=20261205" />
   </head>
   <body>
     <!-- Multi-Layer Animated Aurora Mesh + Floating Bokeh Sparkles -->
@@ -230,11 +230,21 @@
                 <div class="cake-stand"></div>
               </div>
 
-              <button
-                id="blow-candles-btn"
-                class="btn-gradient"
-                type="button"
-              ></button>
+              <div id="cake-blow-actions" class="cake-blow-actions">
+                <button
+                  id="mic-blow-btn"
+                  class="btn-gradient btn-pulse"
+                  type="button"
+                >
+                  Blow Into Mic 💨🎤
+                </button>
+                <button
+                  id="blow-candles-btn"
+                  class="btn-glass"
+                  type="button"
+                ></button>
+              </div>
+              <p id="mic-status" class="mic-status" hidden></p>
 
               <div id="after-blow-box" class="after-blow-card glass-card" hidden>
                 <p id="after-blow-quote"></p>
@@ -342,7 +352,38 @@
         </section>
 
         <!-- ================================================================
-             STAGE 5: SEALED LUXURY ENVELOPE (PERSONAL LETTER)
+             STAGE 5: SPECIAL MOMENT VIDEO
+             ================================================================ -->
+        <section
+          id="stage-video"
+          class="stage"
+          data-stage-key="video"
+          aria-label="Special moment video"
+          hidden
+        >
+          <div class="stage-inner stage-video-layout">
+            <span id="video-badge" class="glow-badge small-badge"></span>
+            <h2 id="video-title" class="section-title"></h2>
+            <p id="video-subtitle" class="stage-subtitle compact-sub"></p>
+
+            <div class="video-glass-frame glass-card">
+              <video
+                id="special-video"
+                class="special-video"
+                playsinline
+                controls
+                preload="metadata"
+              ></video>
+            </div>
+
+            <div class="stage-actions compact-actions">
+              <button id="video-next-btn" class="btn-gradient" type="button"></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             STAGE 6: SEALED LUXURY ENVELOPE (PERSONAL LETTER)
              ================================================================ -->
         <section
           id="stage-letter"
@@ -462,7 +503,7 @@
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
     <!-- Decoupled Client Config & Application Controller -->
-    <script src="config.js"></script>
-    <script src="app.js"></script>
+    <script src="config.js?v=20261205"></script>
+    <script src="app.js?v=20261205"></script>
   </body>
 </html>
