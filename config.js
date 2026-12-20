@@ -46,7 +46,7 @@ window.BDAY_CONFIG = {
     enabled: true,
     trackTitle: "Saude Bazi (Instrumental)",
     artistName: "Chirag's Mix",
-    audioUrl: "./Asset/Song/Saude%20Bazi%20-%20Instrumental%20_%20Bgm.mp3",
+    audioUrl: "https://cdn.jsdelivr.net/gh/45schirag-creator/bdy_2@main/Asset/Song/Saude%20Bazi%20-%20Instrumental%20_%20Bgm.mp3",
   },
 
   /**
