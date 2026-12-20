@@ -262,7 +262,7 @@
 
     if (audioCtrl && typeof audioCtrl.setTempoAndVolume === "function") {
       if (key === "reveal") {
-        audioCtrl.setTempoAndVolume(0.86, 0.45);
+        audioCtrl.setTempoAndVolume(0.85, 0.18);
       } else {
         audioCtrl.setTempoAndVolume(1.0, 0.8);
       }
@@ -473,6 +473,9 @@
         if (blown) return;
         blown = true;
         stopMic();
+        if (audioCtrl && typeof audioCtrl.setTempoAndVolume === "function") {
+          audioCtrl.setTempoAndVolume(0.92, 0.45);
+        }
         cakeGraphic.classList.remove("is-flickering");
         cakeGraphic.classList.add("is-blown");
         blowActions.hidden = true;
@@ -518,6 +521,9 @@
           micBtn.textContent = "Listening... 💨";
           micStatus.textContent = "Blow into your mic to extinguish the candles!";
           micStatus.hidden = false;
+          if (audioCtrl && typeof audioCtrl.setTempoAndVolume === "function") {
+            audioCtrl.setTempoAndVolume(0.85, 0.04);
+          }
 
           micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -539,13 +545,13 @@
             for (let i = 0; i < bins; i++) sum += data[i];
             const avg = sum / bins;
 
-            if (avg > 26 && !blown) {
+            if (avg > 28 && !blown) {
               cakeGraphic.classList.add("is-flickering");
             } else {
               cakeGraphic.classList.remove("is-flickering");
             }
 
-            if (avg > 45) {
+            if (avg > 52) {
               blowFrames++;
               if (blowFrames >= 4) {
                 const rect = cakeGraphic.getBoundingClientRect();
