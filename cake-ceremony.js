@@ -518,6 +518,7 @@
     let resizeRaf = 0;
     let decorBuilt = false;
     let listenersBound = false;
+    let lastAutoLitAt = 0;
 
     // ------------------------------------------------------------------------
     // BUILD TOP DECOR (Exact double Bezier bunting + fairy lights)
@@ -740,7 +741,7 @@
       // Match tip sits slightly up-left relative to cursor anchor
       const tipX = x - 8;
       const tipY = y - 16;
-      const HIT_RADIUS = 30;
+      const HIT_RADIUS = 22;
       let closestIdx = -1;
       let closestDist = Infinity;
       wickHitEls.forEach((wick, idx) => {
@@ -757,7 +758,10 @@
           closestIdx = idx;
         }
       });
-      if (closestIdx >= 0) lightCandle(closestIdx);
+      if (closestIdx >= 0) {
+        lastAutoLitAt = performance.now();
+        lightCandle(closestIdx);
+      }
     }
 
     function onWindowPointerMove(e) {
@@ -821,8 +825,8 @@
     function enterPhaseB() {
       phase = "B";
       stopMatchCursor();
-      matchboxWrap.style.opacity = "0";
-      matchboxWrap.style.pointerEvents = "none";
+      matchboxWrap.classList.add("is-hidden");
+      ceremony.classList.remove("is-phase-c");
 
       setPrompt(
         "Aankhein Band Karein, Ek Wish Maangein",
@@ -877,6 +881,7 @@
     async function enterPhaseC() {
       if (phase !== "B") return;
       phase = "C";
+      ceremony.classList.add("is-phase-c");
       sfx.ensureCtx();
       wishBtn.hidden = true;
       litPillEl.hidden = true;
@@ -1016,6 +1021,7 @@
     function enterPhaseD() {
       if (phase === "D") return;
       phase = "D";
+      ceremony.classList.remove("is-phase-c");
       stopMic();
       if (holdTimer) {
         clearInterval(holdTimer);
@@ -1068,6 +1074,8 @@
       vfx.clear();
 
       phase = "A";
+      lastAutoLitAt = 0;
+      ceremony.classList.remove("is-phase-c");
       litState = [false, false, false, false, false];
       blowProgress = 0;
       currentTilt = 0;
@@ -1087,6 +1095,7 @@
       litPillEl.textContent = "0 / 5 candles lit";
       litPillEl.hidden = false;
 
+      matchboxWrap.classList.remove("is-hidden");
       matchboxWrap.style.opacity = "";
       matchboxWrap.style.pointerEvents = "";
       matchboxBtn.classList.remove("is-dimmed");
@@ -1151,6 +1160,7 @@
     candleEls.forEach((candle, idx) => {
       candle.addEventListener("click", () => {
         if (phase !== "A") return;
+        if (performance.now() - lastAutoLitAt < 220) return;
         if (!carryingMatch) {
           // Gentle nudge to strike the match first
           matchboxBtn.classList.remove("ceremony-matchbox-pulse");

@@ -154,10 +154,12 @@
     bgAudio.volume = 0.8;
     if (isVideoContainer) {
       bgAudio.playsInline = true;
-      bgAudio.hidden = true;
+      bgAudio.setAttribute("src", mediaUrl);
       bgAudio.setAttribute("aria-hidden", "true");
       bgAudio.setAttribute("playsinline", "");
       bgAudio.setAttribute("webkit-playsinline", "");
+      bgAudio.style.cssText =
+        "position:fixed;width:1px;height:1px;opacity:0.001;pointer-events:none;left:-10px;bottom:-10px;";
       document.body.appendChild(bgAudio);
     }
 

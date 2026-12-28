@@ -1186,6 +1186,8 @@ img {
   max-height: 30dvh;
   overflow-y: auto;
   padding-right: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(157, 192, 247, 0.35) transparent;
 }
 
 .reason-pill {
@@ -1575,6 +1577,24 @@ img {
   padding: 1.5rem 1.4rem;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(157, 192, 247, 0.35) transparent;
+}
+
+.letter-scroll::-webkit-scrollbar,
+.revealed-reasons::-webkit-scrollbar {
+  width: 5px;
+}
+
+.letter-scroll::-webkit-scrollbar-track,
+.revealed-reasons::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.letter-scroll::-webkit-scrollbar-thumb,
+.revealed-reasons::-webkit-scrollbar-thumb {
+  background: rgba(157, 192, 247, 0.32);
+  border-radius: 999px;
 }
 
 .letter-star {
