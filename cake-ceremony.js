@@ -740,18 +740,24 @@
       // Match tip sits slightly up-left relative to cursor anchor
       const tipX = x - 8;
       const tipY = y - 16;
-      const HIT_RADIUS = 38;
+      const HIT_RADIUS = 30;
+      let closestIdx = -1;
+      let closestDist = Infinity;
       wickHitEls.forEach((wick, idx) => {
         if (litState[idx]) return;
         const rect = wick.getBoundingClientRect();
         const wx = rect.left + rect.width / 2;
         const wy = rect.top + rect.height / 2;
-        const dist = Math.hypot(wx - tipX, wy - tipY);
-        const distPointer = Math.hypot(wx - x, wy - y);
-        if (dist <= HIT_RADIUS || distPointer <= HIT_RADIUS) {
-          lightCandle(idx);
+        const dist = Math.min(
+          Math.hypot(wx - tipX, wy - tipY),
+          Math.hypot(wx - x, wy - y)
+        );
+        if (dist <= HIT_RADIUS && dist < closestDist) {
+          closestDist = dist;
+          closestIdx = idx;
         }
       });
+      if (closestIdx >= 0) lightCandle(closestIdx);
     }
 
     function onWindowPointerMove(e) {
@@ -1191,6 +1197,8 @@
 
     // Lifecycle API used by app.js
     function enter() {
+      ceremony.scrollLeft = 0;
+      ceremony.scrollTop = 0;
       bindListeners();
       vfx.resize();
       resetState();
