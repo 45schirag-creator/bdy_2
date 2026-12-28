@@ -377,6 +377,7 @@ section.cake-slide.is-active {
 .candle-halo-glow {
   opacity: 0;
   transition: opacity 0.4s ease;
+  pointer-events: none;
 }
 
 .candle-outer.is-lit .candle-halo-glow {
@@ -388,6 +389,7 @@ section.cake-slide.is-active {
   transform-box: fill-box;
   transform-origin: center bottom;
   transition: opacity 0.26s ease;
+  pointer-events: none;
 }
 
 .candle-outer.is-lit .candle-flame-wrap {
