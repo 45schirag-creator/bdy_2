@@ -40,15 +40,14 @@ window.BDAY_CONFIG = {
   },
 
   /**
-   * 4. AUDIO SETUP
-   * NOTE: Replace audioUrl with "./Asset/Song/Malang.mp3" once you add Malang.mp3
+   * 4. AUDIO SETUP (Plays audio track only from MP4 via jsDelivr CDN)
    */
   audio: {
     enabled: true,
-    trackTitle: "Saude Bazi (Instrumental)",
+    trackTitle: "Malang",
     artistName: "From Dau • For Kanu 🤍",
     audioUrl:
-      "https://cdn.jsdelivr.net/gh/45schirag-creator/bdy_2@main/Asset/Song/Saude%20Bazi%20-%20Instrumental%20_%20Bgm.mp3",
+      "https://cdn.jsdelivr.net/gh/45schirag-creator/bdy_2@main/Asset/Song/20261228-0327-40.2677391.mp4",
   },
 
   /**

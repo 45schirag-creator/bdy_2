@@ -143,9 +143,23 @@
       : "Party Mix";
     artistEl.textContent = defaultArtist;
 
-    const bgAudio = new Audio(a.audioUrl.trim());
+    const mediaUrl = a.audioUrl.trim();
+    const isVideoContainer = /\.(mp4|m4v|mov|webm)(\?|#|$)/i.test(mediaUrl);
+    const bgAudio = isVideoContainer
+      ? document.createElement("video")
+      : new Audio();
+    bgAudio.src = mediaUrl;
+    bgAudio.preload = "auto";
     bgAudio.loop = true;
     bgAudio.volume = 0.8;
+    if (isVideoContainer) {
+      bgAudio.playsInline = true;
+      bgAudio.hidden = true;
+      bgAudio.setAttribute("aria-hidden", "true");
+      bgAudio.setAttribute("playsinline", "");
+      bgAudio.setAttribute("webkit-playsinline", "");
+      document.body.appendChild(bgAudio);
+    }
 
     pill.hidden = false;
     let missingAudio = false;
