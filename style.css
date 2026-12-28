@@ -1775,6 +1775,16 @@ img {
   }
 }
 
+@media (max-width: 440px) {
+  .flip-card {
+    padding: 0.7rem 0.2rem;
+  }
+  .flip-num {
+    font-size: clamp(1.25rem, 5.2vw, 1.75rem);
+    line-height: 1.1;
+  }
+}
+
 /* Navy Blue & Off-White Component Refinements */
 [data-theme="navy-ivory"] .spotify-pill {
   background: rgba(8, 20, 44, 0.82);

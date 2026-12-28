@@ -1155,26 +1155,37 @@ section.cake-slide.is-active {
 @media (max-width: 520px) {
   .ceremony-top-decor {
     top: calc(env(safe-area-inset-top) + 64px);
-    height: 76px;
+    height: 74px;
   }
   .ceremony-pennant {
     top: calc(env(safe-area-inset-top) + 114px);
-    width: 108px;
-    left: 10px;
+    width: 102px;
+    left: 8px;
   }
   .ceremony-prompt-wrap {
-    top: calc(env(safe-area-inset-top) + 150px);
+    top: calc(env(safe-area-inset-top) + 166px);
+    width: 92vw;
+  }
+  .ceremony-prompt-title {
+    font-size: clamp(1.38rem, 6.2vw, 1.85rem);
+  }
+  .ceremony-prompt-sub {
+    font-size: 0.98rem;
   }
   .ceremony-scene-wrap {
-    height: min(62dvh, 470px);
-    bottom: 44px;
+    height: min(56dvh, 430px);
+    bottom: clamp(54px, 9dvh, 78px);
   }
   .ceremony-matchbox-wrap {
-    left: 8px;
+    left: 10px;
     bottom: 14px;
   }
   .ceremony-matchbox-btn {
-    width: 88px;
+    width: 84px;
+  }
+  .ceremony-controls {
+    width: min(92vw, 360px);
+    bottom: clamp(16px, 3dvh, 30px);
   }
 }
 
