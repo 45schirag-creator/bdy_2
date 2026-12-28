@@ -87,6 +87,33 @@
   --shadow-deep: 0 24px 60px rgba(2, 1, 12, 0.7);
 }
 
+[data-theme="navy-ivory"] {
+  --bg-base: #07142b;
+  --bg-card: rgba(248, 245, 238, 0.08);
+  --bg-card-strong: rgba(11, 25, 52, 0.9);
+  --border-glass: rgba(248, 245, 238, 0.22);
+  --border-glow: rgba(214, 227, 248, 0.52);
+
+  --text-primary: #f8f5ee;
+  --text-secondary: #dde4f0;
+  --text-muted: #9cb0cf;
+
+  --primary: #6b9df2;
+  --secondary: #f8f5ee;
+  --tertiary: #1d3c73;
+
+  --grad-main: linear-gradient(135deg, #f8f5ee 0%, #dbe7fb 52%, #9dc0f7 100%);
+  --grad-text: linear-gradient(135deg, #f8f5ee 0%, #c8dcf9 58%, #7eaaf0 100%);
+  --aurora-1: rgba(38, 86, 173, 0.45);
+  --aurora-2: rgba(248, 245, 238, 0.14);
+  --aurora-3: rgba(92, 141, 224, 0.26);
+
+  --polaroid-bg: #0f2140;
+  --polaroid-back-bg: linear-gradient(145deg, #132a52, #091730);
+  --shadow-glow: 0 18px 45px rgba(107, 157, 242, 0.24);
+  --shadow-deep: 0 24px 60px rgba(2, 7, 18, 0.72);
+}
+
 /* --------------------------------------------------------------------------
    2. RESET & LOCKED 100dvh SHELL
    -------------------------------------------------------------------------- */
@@ -261,7 +288,7 @@ img {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  z-index: 25;
+  z-index: 60;
 }
 
 .story-progress {
@@ -1746,4 +1773,82 @@ img {
   .btn-pulse {
     animation: none;
   }
+}
+
+/* Navy Blue & Off-White Component Refinements */
+[data-theme="navy-ivory"] .spotify-pill {
+  background: rgba(8, 20, 44, 0.82);
+}
+
+[data-theme="navy-ivory"] .glow-badge {
+  box-shadow: 0 0 22px rgba(157, 192, 247, 0.24);
+}
+
+[data-theme="navy-ivory"] .btn-gradient {
+  color: #07142b;
+  box-shadow: 0 10px 30px rgba(157, 192, 247, 0.28);
+}
+
+[data-theme="navy-ivory"] .btn-pulse {
+  animation-name: btnPulseNavy;
+}
+
+@keyframes btnPulseNavy {
+  0%,
+  100% {
+    box-shadow: 0 8px 26px rgba(107, 157, 242, 0.3);
+  }
+  50% {
+    box-shadow: 0 10px 38px rgba(248, 245, 238, 0.45);
+  }
+}
+
+[data-theme="navy-ivory"] .gift-base {
+  background: linear-gradient(160deg, #1e3a8a, #0f2557);
+}
+
+[data-theme="navy-ivory"] .cake-top-tier {
+  background: linear-gradient(180deg, #2b4f94, #172e61);
+}
+
+[data-theme="navy-ivory"] .cake-icing {
+  background: #f8f5ee;
+}
+
+[data-theme="navy-ivory"] .cake-bottom-tier {
+  background: linear-gradient(180deg, #234382, #11244d);
+}
+
+[data-theme="navy-ivory"] .cake-sprinkles {
+  background-image: radial-gradient(#f8f5ee 1.5px, transparent 1.5px),
+    radial-gradient(#9dc0f7 1.5px, transparent 1.5px);
+}
+
+[data-theme="navy-ivory"] .c-stick {
+  background: repeating-linear-gradient(
+    45deg,
+    #f8f5ee,
+    #f8f5ee 4px,
+    #1e3a8a 4px,
+    #1e3a8a 8px
+  );
+}
+
+[data-theme="navy-ivory"] .flip-hint-pill {
+  border-color: rgba(248, 245, 238, 0.25);
+}
+
+[data-theme="navy-ivory"] .wax-seal-orb {
+  color: #07142b;
+  box-shadow: 0 10px 28px rgba(157, 192, 247, 0.35),
+    inset 0 2px 6px rgba(255, 255, 255, 0.65);
+}
+
+[data-theme="navy-ivory"] .certificate-card {
+  background: linear-gradient(
+    155deg,
+    rgba(30, 58, 138, 0.32),
+    rgba(248, 245, 238, 0.08) 52%,
+    rgba(107, 157, 242, 0.16)
+  );
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="midnight-neon-rose">
+<html lang="en" data-theme="navy-ivory">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -12,15 +12,16 @@
       content="An interactive, story-style birthday surprise built just for you."
     />
 
-    <!-- Google Fonts: Playfair Display, Dancing Script, Syne, Plus Jakarta Sans -->
+    <!-- Google Fonts: Playfair Display, Cormorant Garamond, Caveat, JetBrains Mono, Dancing Script, Syne, Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Dancing+Script:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap"
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="style.css?v=20261205" />
+    <link rel="stylesheet" href="style.css?v=20261228c" />
+    <link rel="stylesheet" href="cake-ceremony.css?v=20261228c" />
   </head>
   <body>
     <!-- Multi-Layer Animated Aurora Mesh + Floating Bokeh Sparkles -->
@@ -176,88 +177,493 @@
         </section>
 
         <!-- ================================================================
-             STAGE 2: MAIN CHARACTER ENTRY + INTERACTIVE CAKE & CANDLES
+             STAGE 2: BOUTIQUE INDIE-STORYBOOK BIRTHDAY CAKE CEREMONY
              ================================================================ -->
         <section
           id="stage-reveal"
-          class="stage"
+          class="stage cake-slide"
           data-stage-key="reveal"
-          aria-label="Main character birthday reveal"
+          aria-label="Interactive birthday cake ceremony"
           hidden
         >
-          <div class="stage-inner stage-center">
-            <span id="reveal-milestone" class="glow-badge" hidden></span>
+          <div id="ceremony-stage" class="ceremony-stage is-preenter">
+            <!-- Deep espresso room background + progressive radial glow -->
+            <div class="ceremony-room-bg" aria-hidden="true"></div>
+            <div class="ceremony-room-glow" aria-hidden="true"></div>
+            <div class="ceremony-wainscot" aria-hidden="true"></div>
 
-            <h2 class="reveal-heading">
-              Happy Birthday,<br />
-              <span id="reveal-name" class="gradient-text"></span>
-              <span id="reveal-nickname" class="script-nick" hidden></span>
-            </h2>
+            <!-- Full-width dynamic top bunting (jhallar) & fairy lights -->
+            <div id="ceremony-top-decor" class="ceremony-top-decor" aria-hidden="true"></div>
 
-            <p id="reveal-tagline" class="stage-subtitle compact-sub"></p>
+            <!-- Upper-left vintage felt pennant banner -->
+            <div class="ceremony-pennant" aria-hidden="true">
+              <svg viewBox="0 0 185 88" fill="none">
+                <!-- Nail & hanging twine -->
+                <circle cx="8" cy="10" r="2.6" fill="#E5C97B" />
+                <path d="M 8 10 L 18 22 M 8 10 L 18 68" stroke="#D9C7A7" stroke-width="1.2" opacity="0.8" />
+                <!-- Wooden dowel pin -->
+                <rect x="14" y="13" width="6" height="66" rx="3" fill="#6E4730" />
+                <circle cx="17" cy="13" r="4" fill="#8C5D40" />
+                <circle cx="17" cy="79" r="4" fill="#8C5D40" />
+                <!-- Corner tassels -->
+                <path d="M 18 24 L 6 32 L 10 35 M 18 66 L 6 58 L 10 55" stroke="#E5C97B" stroke-width="1.8" stroke-linecap="round" />
+                <!-- Felt pennant body -->
+                <polygon points="20,18 176,46 20,74" fill="#A64838" stroke="#7A3226" stroke-width="1.4" />
+                <polygon points="20,18 176,46 20,46" fill="rgba(255, 224, 163, 0.08)" />
+                <!-- Cream stitched dashed inner border -->
+                <polygon points="26,25 154,46 26,67" fill="none" stroke="#F7EEDB" stroke-width="1.15" stroke-dasharray="4 3" opacity="0.72" />
+                <!-- Brass grommets -->
+                <circle cx="25" cy="24" r="3" fill="#E5C97B" stroke="#7A5B22" stroke-width="0.9" />
+                <circle cx="25" cy="68" r="3" fill="#E5C97B" stroke="#7A5B22" stroke-width="0.9" />
+                <!-- Pennant Name -->
+                <text id="pennant-name-text" class="pennant-text" x="38" y="50.5">MIKASA</text>
+              </svg>
+            </div>
 
-            <!-- Interactive Layered Cake + Floating Balloons -->
-            <div id="cake-moment-box" class="cake-stage" hidden>
-              <div class="cake-float-balloons" aria-hidden="true">
-                <span class="mini-balloon b-left">🎈</span>
-                <span class="mini-balloon b-right">✨</span>
+            <!-- Top Prompt & Status -->
+            <div class="ceremony-prompt-wrap">
+              <h2 id="ceremony-prompt-title" class="ceremony-prompt-title">Pehle Candles Jalayein!</h2>
+              <p id="ceremony-prompt-sub" class="ceremony-prompt-sub">
+                maachis pe tap karein aur har candle pe le jayein
+              </p>
+              <span id="ceremony-lit-pill" class="ceremony-lit-pill">0 / 5 candles lit</span>
+            </div>
+
+            <!-- Perspective Walnut Wooden Table (full 100vw) -->
+            <div class="ceremony-table-wrap" aria-hidden="true">
+              <div class="ceremony-table-top">
+                <div class="ceremony-table-light-pool"></div>
               </div>
+              <div class="ceremony-table-edge"></div>
+              <div class="ceremony-table-under"></div>
+            </div>
 
-              <div id="cake-graphic" class="cake-graphic" aria-hidden="true">
-                <div class="candles-row">
-                  <div class="cake-candle">
-                    <div class="c-flame"></div>
-                    <div class="c-smoke"><span></span><span></span></div>
-                    <div class="c-stick"></div>
-                  </div>
-                  <div class="cake-candle">
-                    <div class="c-flame"></div>
-                    <div class="c-smoke"><span></span><span></span></div>
-                    <div class="c-stick"></div>
-                  </div>
-                  <div class="cake-candle">
-                    <div class="c-flame"></div>
-                    <div class="c-smoke"><span></span><span></span></div>
-                    <div class="c-stick"></div>
-                  </div>
+            <!-- Layered Centerpiece SVG Scene (Balloons, Gifts, 2-Tier Cake, 5 Candles) -->
+            <div class="ceremony-scene-wrap">
+              <svg class="ceremony-scene-svg" viewBox="0 0 420 460" preserveAspectRatio="xMidYMax meet">
+                <defs>
+                  <!-- Candle flame halo -->
+                  <radialGradient id="c-flame-halo" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FFE0A3" stop-opacity="0.9" />
+                    <stop offset="35%" stop-color="#FFB84D" stop-opacity="0.42" />
+                    <stop offset="100%" stop-color="#FFB84D" stop-opacity="0" />
+                  </radialGradient>
+                  <!-- Outer flame gradient -->
+                  <linearGradient id="c-flame-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+                    <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.7" />
+                    <stop offset="28%" stop-color="#D96B43" />
+                    <stop offset="68%" stop-color="#FFB84D" />
+                    <stop offset="100%" stop-color="#FFE0A3" />
+                  </linearGradient>
+                  <!-- Frosting cream gradient -->
+                  <linearGradient id="cake-cream-bot" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#E4D2B4" />
+                    <stop offset="32%" stop-color="#F7EEDB" />
+                    <stop offset="72%" stop-color="#EFE2CA" />
+                    <stop offset="100%" stop-color="#D9C3A3" />
+                  </linearGradient>
+                  <linearGradient id="cake-cream-top" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#E7D6B9" />
+                    <stop offset="35%" stop-color="#FAF3E5" />
+                    <stop offset="75%" stop-color="#F1E4CD" />
+                    <stop offset="100%" stop-color="#DCC7A7" />
+                  </linearGradient>
+                  <!-- Dark chocolate glaze -->
+                  <linearGradient id="choco-glaze" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#4A2C1D" />
+                    <stop offset="100%" stop-color="#24130C" />
+                  </linearGradient>
+                  <!-- Gold rim -->
+                  <linearGradient id="gold-rim" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#A8823A" />
+                    <stop offset="50%" stop-color="#FFE0A3" />
+                    <stop offset="100%" stop-color="#A8823A" />
+                  </linearGradient>
+                  <!-- Balloon radial shading -->
+                  <radialGradient id="bl-rose" cx="34%" cy="28%" r="70%">
+                    <stop offset="0%" stop-color="#E5B7B8" />
+                    <stop offset="55%" stop-color="#C98C8E" />
+                    <stop offset="100%" stop-color="#8A5759" />
+                  </radialGradient>
+                  <radialGradient id="bl-sage" cx="34%" cy="28%" r="70%">
+                    <stop offset="0%" stop-color="#B9CCB8" />
+                    <stop offset="55%" stop-color="#8FA68E" />
+                    <stop offset="100%" stop-color="#5B705A" />
+                  </radialGradient>
+                  <radialGradient id="bl-butter" cx="34%" cy="28%" r="70%">
+                    <stop offset="0%" stop-color="#F4E2A9" />
+                    <stop offset="55%" stop-color="#E5C97B" />
+                    <stop offset="100%" stop-color="#A38840" />
+                  </radialGradient>
+                  <radialGradient id="bl-slate" cx="34%" cy="28%" r="70%">
+                    <stop offset="0%" stop-color="#AEC0CB" />
+                    <stop offset="55%" stop-color="#7F96A3" />
+                    <stop offset="100%" stop-color="#4E626E" />
+                  </radialGradient>
+                  <!-- Striped candle patterns -->
+                  <pattern id="candle-stripe-a" width="8" height="8" patternTransform="rotate(32)" patternUnits="userSpaceOnUse">
+                    <rect width="8" height="8" fill="#F7EEDB" />
+                    <rect width="4" height="8" fill="#D96B43" />
+                  </pattern>
+                  <pattern id="candle-stripe-b" width="8" height="8" patternTransform="rotate(-32)" patternUnits="userSpaceOnUse">
+                    <rect width="8" height="8" fill="#F7EEDB" />
+                    <rect width="4" height="8" fill="#8FA68E" />
+                  </pattern>
+                  <pattern id="candle-stripe-c" width="8" height="8" patternTransform="rotate(30)" patternUnits="userSpaceOnUse">
+                    <rect width="8" height="8" fill="#F7EEDB" />
+                    <rect width="4" height="8" fill="#C98C8E" />
+                  </pattern>
+                </defs>
+
+                <!-- 6 MUTED PASTEL BALLOONS (No age/number foil balloon!) -->
+                <!-- Left 1 (outer rose) -->
+                <g class="balloon-enter" style="--bl-delay: 1.00s">
+                  <g class="balloon-bob" style="--bl-dur: 4.3s; --bl-delay: 1.00s">
+                    <path d="M 48 190 Q 42 250 64 316 Q 74 345 70 374" fill="none" stroke="rgba(247,238,219,0.36)" stroke-width="1.1" />
+                    <polygon points="48,191 44,185 52,185" fill="#9E686A" />
+                    <ellipse cx="48" cy="152" rx="28" ry="34" fill="url(#bl-rose)" />
+                    <ellipse cx="38" cy="138" rx="6" ry="11" fill="rgba(255,255,255,0.28)" transform="rotate(-18 38 138)" />
+                  </g>
+                </g>
+                <!-- Right 1 (outer sage) -->
+                <g class="balloon-enter" style="--bl-delay: 1.10s">
+                  <g class="balloon-bob" style="--bl-dur: 4.6s; --bl-delay: 1.10s">
+                    <path d="M 372 194 Q 380 256 356 320 Q 346 346 352 374" fill="none" stroke="rgba(247,238,219,0.36)" stroke-width="1.1" />
+                    <polygon points="372,195 368,189 376,189" fill="#637862" />
+                    <ellipse cx="372" cy="156" rx="27" ry="33" fill="url(#bl-sage)" />
+                    <ellipse cx="362" cy="142" rx="5.5" ry="10" fill="rgba(255,255,255,0.28)" transform="rotate(-18 362 142)" />
+                  </g>
+                </g>
+                <!-- Left 2 (mid butter yellow) -->
+                <g class="balloon-enter" style="--bl-delay: 1.21s">
+                  <g class="balloon-bob" style="--bl-dur: 3.9s; --bl-delay: 1.21s">
+                    <path d="M 92 152 Q 100 220 82 292 Q 74 334 76 376" fill="none" stroke="rgba(247,238,219,0.32)" stroke-width="1.1" />
+                    <polygon points="92,153 88,147 96,147" fill="#B5964A" />
+                    <ellipse cx="92" cy="118" rx="25" ry="30" fill="url(#bl-butter)" />
+                    <ellipse cx="83" cy="105" rx="5" ry="9" fill="rgba(255,255,255,0.32)" transform="rotate(-18 83 105)" />
+                  </g>
+                </g>
+                <!-- Right 2 (mid dusty rose) -->
+                <g class="balloon-enter" style="--bl-delay: 1.32s">
+                  <g class="balloon-bob" style="--bl-dur: 4.1s; --bl-delay: 1.32s">
+                    <path d="M 326 154 Q 318 226 338 298 Q 344 336 344 376" fill="none" stroke="rgba(247,238,219,0.32)" stroke-width="1.1" />
+                    <polygon points="326,155 322,149 330,149" fill="#9E686A" />
+                    <ellipse cx="326" cy="120" rx="24" ry="29" fill="url(#bl-rose)" />
+                    <ellipse cx="317" cy="108" rx="5" ry="9" fill="rgba(255,255,255,0.28)" transform="rotate(-18 317 108)" />
+                  </g>
+                </g>
+                <!-- Left 3 (inner slate blue) -->
+                <g class="balloon-enter" style="--bl-delay: 1.43s">
+                  <g class="balloon-bob" style="--bl-dur: 4.8s; --bl-delay: 1.43s">
+                    <path d="M 68 228 Q 76 286 72 342 L 73 376" fill="none" stroke="rgba(247,238,219,0.28)" stroke-width="1" />
+                    <polygon points="68,229 64,223 72,223" fill="#546873" />
+                    <ellipse cx="68" cy="198" rx="22" ry="26" fill="url(#bl-slate)" />
+                    <ellipse cx="60" cy="187" rx="4.5" ry="8" fill="rgba(255,255,255,0.28)" transform="rotate(-16 60 187)" />
+                  </g>
+                </g>
+                <!-- Right 3 (inner butter yellow) -->
+                <g class="balloon-enter" style="--bl-delay: 1.54s">
+                  <g class="balloon-bob" style="--bl-dur: 4.4s; --bl-delay: 1.54s">
+                    <path d="M 350 232 Q 344 290 348 344 L 347 376" fill="none" stroke="rgba(247,238,219,0.28)" stroke-width="1" />
+                    <polygon points="350,233 346,227 354,227" fill="#B5964A" />
+                    <ellipse cx="350" cy="202" rx="21" ry="25" fill="url(#bl-butter)" />
+                    <ellipse cx="342" cy="191" rx="4.5" ry="8" fill="rgba(255,255,255,0.32)" transform="rotate(-16 342 191)" />
+                  </g>
+                </g>
+
+                <!-- 3 FLANKING TABLE GIFT BOXES -->
+                <!-- Left Gift (Sage) -->
+                <g class="gift-left">
+                  <ellipse cx="78" cy="410" rx="34" ry="7" fill="rgba(0,0,0,0.45)" />
+                  <rect x="48" y="368" width="60" height="42" rx="3" fill="#8FA68E" stroke="#5A6E59" stroke-width="1.2" />
+                  <rect x="44" y="360" width="68" height="12" rx="2.5" fill="#9EB59D" stroke="#5A6E59" stroke-width="1.1" />
+                  <rect x="72" y="360" width="12" height="50" fill="#F7EEDB" opacity="0.88" />
+                  <path d="M 78 360 C 66 342, 54 352, 74 360 M 78 360 C 90 342, 102 352, 82 360" fill="#F7EEDB" stroke="#C9B99B" stroke-width="1" />
+                </g>
+
+                <!-- Right Back Gift (Terracotta) -->
+                <g class="gift-right">
+                  <ellipse cx="356" cy="400" rx="28" ry="6" fill="rgba(0,0,0,0.42)" />
+                  <rect x="330" y="346" width="52" height="54" rx="3" fill="#D96B43" stroke="#964224" stroke-width="1.2" />
+                  <rect x="326" y="338" width="60" height="11" rx="2.5" fill="#E37C55" stroke="#964224" stroke-width="1.1" />
+                  <rect x="351" y="338" width="10" height="62" fill="#E5C97B" />
+                  <path d="M 356 338 C 345 322, 336 330, 353 338 M 356 338 C 367 322, 376 330, 359 338" fill="#E5C97B" stroke="#B89948" stroke-width="0.9" />
+                </g>
+
+                <!-- Right Front Gift (Dusty Rose) -->
+                <g class="gift-right">
+                  <ellipse cx="326" cy="414" rx="26" ry="6" fill="rgba(0,0,0,0.48)" />
+                  <rect x="302" y="378" width="48" height="36" rx="3" fill="#C98C8E" stroke="#8C595B" stroke-width="1.2" />
+                  <rect x="298" y="371" width="56" height="10" rx="2.5" fill="#D59B9D" stroke="#8C595B" stroke-width="1.1" />
+                  <rect x="321" y="371" width="10" height="43" fill="#F7EEDB" opacity="0.9" />
+                  <path d="M 326 371 C 317 356, 308 364, 323 371 M 326 371 C 335 356, 344 364, 329 371" fill="#F7EEDB" stroke="#C9B99B" stroke-width="0.9" />
+                </g>
+
+                <!-- CENTERPIECE 2-TIER FROSTED BIRTHDAY CAKE -->
+                <g class="cake-outer">
+                  <!-- Contact shadow -->
+                  <ellipse cx="210" cy="418" rx="92" ry="12" fill="rgba(0,0,0,0.52)" />
+
+                  <!-- Scalloped cream pedestal stand with gold rim -->
+                  <path d="M 164 416 Q 210 426 256 416 L 236 394 Q 210 398 184 394 Z" fill="#EFE4CE" stroke="#CBB796" stroke-width="1.2" />
+                  <ellipse cx="210" cy="416" rx="46" ry="7" fill="#F7EEDB" stroke="url(#gold-rim)" stroke-width="2" />
+                  <ellipse cx="210" cy="382" rx="98" ry="14" fill="#F7EEDB" stroke="url(#gold-rim)" stroke-width="2.4" />
+                  <path d="M 118 386 Q 130 396 142 387 Q 154 398 166 389 Q 178 400 190 391 Q 202 401 214 391 Q 226 401 238 391 Q 250 400 262 389 Q 274 398 286 387 Q 298 396 302 386" fill="none" stroke="url(#gold-rim)" stroke-width="1.6" stroke-linecap="round" />
+
+                  <!-- Bottom tier -->
+                  <path d="M 128 312 L 128 374 Q 210 390 292 374 L 292 312 Z" fill="url(#cake-cream-bot)" stroke="#CBB796" stroke-width="1.2" />
+                  <ellipse cx="210" cy="312" rx="82" ry="12" fill="#FAF3E5" stroke="#DECDB0" stroke-width="1" />
+                  <!-- Pastel sprinkles on bottom tier -->
+                  <g opacity="0.88">
+                    <rect x="142" y="330" width="6" height="2.4" rx="1.2" fill="#C98C8E" transform="rotate(-18 145 331)" />
+                    <rect x="158" y="352" width="6" height="2.4" rx="1.2" fill="#8FA68E" transform="rotate(22 161 353)" />
+                    <rect x="146" y="366" width="5.5" height="2.2" rx="1.1" fill="#E5C97B" transform="rotate(14 149 367)" />
+                    <rect x="262" y="328" width="6" height="2.4" rx="1.2" fill="#7F96A3" transform="rotate(18 265 329)" />
+                    <rect x="274" y="348" width="6" height="2.4" rx="1.2" fill="#D96B43" transform="rotate(-24 277 349)" />
+                    <rect x="256" y="365" width="5.5" height="2.2" rx="1.1" fill="#C98C8E" transform="rotate(12 259 366)" />
+                  </g>
+                  <!-- Name piped in terracotta icing on bottom tier -->
+                  <text
+                    id="cake-icing-name"
+                    x="210"
+                    y="358"
+                    text-anchor="middle"
+                    font-family="'Caveat', cursive"
+                    font-size="31"
+                    font-weight="700"
+                    fill="#D96B43"
+                  >Kanu</text>
+                  <!-- Subtle piping beads at base -->
+                  <path d="M 131 373 Q 142 381 153 374 Q 164 383 175 376 Q 186 384 197 377 Q 210 385 223 377 Q 234 384 245 376 Q 256 383 267 374 Q 278 381 289 373" fill="none" stroke="#F7EEDB" stroke-width="4" stroke-linecap="round" />
+
+                  <!-- Top tier -->
+                  <path d="M 152 254 L 152 308 Q 210 321 268 308 L 268 254 Z" fill="url(#cake-cream-top)" stroke="#CBB796" stroke-width="1.2" />
+                  <!-- Dark chocolate dripping glaze -->
+                  <path d="M 152 254 Q 210 242 268 254 L 268 269 Q 262 288 255 274 Q 248 264 242 282 Q 236 298 229 273 Q 221 262 214 288 Q 207 302 200 274 Q 192 262 184 283 Q 177 294 170 272 Q 163 262 157 278 Q 154 285 152 268 Z" fill="url(#choco-glaze)" />
+                  <ellipse cx="210" cy="254" rx="58" ry="10.5" fill="#3D2216" />
+                  <!-- Subtle glaze sheen -->
+                  <path d="M 166 254 Q 195 247 228 249" fill="none" stroke="rgba(255,224,163,0.18)" stroke-width="2" stroke-linecap="round" />
+                  <!-- Top tier pastel sprinkles -->
+                  <g>
+                    <rect x="174" y="294" width="5.5" height="2.2" rx="1.1" fill="#8FA68E" transform="rotate(-14 177 295)" />
+                    <rect x="196" y="302" width="5.5" height="2.2" rx="1.1" fill="#E5C97B" transform="rotate(20 199 303)" />
+                    <rect x="226" y="301" width="5.5" height="2.2" rx="1.1" fill="#C98C8E" transform="rotate(-22 229 302)" />
+                    <rect x="246" y="292" width="5.5" height="2.2" rx="1.1" fill="#7F96A3" transform="rotate(15 249 293)" />
+                  </g>
+
+                  <!-- Glossy cherries with curved stems -->
+                  <g>
+                    <path d="M 172 246 Q 176 232 186 226" fill="none" stroke="#5B705A" stroke-width="1.3" stroke-linecap="round" />
+                    <circle cx="171" cy="249" r="6" fill="#9E2A2B" />
+                    <circle cx="169" cy="247" r="1.8" fill="rgba(255,255,255,0.6)" />
+
+                    <path d="M 248 246 Q 246 232 238 227" fill="none" stroke="#5B705A" stroke-width="1.3" stroke-linecap="round" />
+                    <circle cx="249" cy="249" r="6" fill="#9E2A2B" />
+                    <circle cx="247" cy="247" r="1.8" fill="rgba(255,255,255,0.6)" />
+
+                    <path d="M 210 250 Q 214 236 220 232" fill="none" stroke="#5B705A" stroke-width="1.2" stroke-linecap="round" />
+                    <circle cx="209" cy="253" r="5.5" fill="#B23234" />
+                    <circle cx="207.2" cy="251.2" r="1.6" fill="rgba(255,255,255,0.62)" />
+                  </g>
+                </g>
+
+                <!-- 5 STRIPED VINTAGE CANDLES (Organic tilt on INNER <g>!) -->
+                <!-- Candle 1 -->
+                <g class="candle-outer candle-interactive" style="--c-delay: 0.640s; --f-delay: 0.00s">
+                  <g transform="translate(172, 249) rotate(-6)">
+                    <rect x="-4" y="-36" width="8" height="38" rx="2.5" fill="url(#candle-stripe-a)" stroke="rgba(40,22,14,0.35)" stroke-width="0.9" />
+                    <line class="candle-wick" x1="0" y1="-36" x2="0" y2="-43" stroke="#1E130D" stroke-width="1.8" stroke-linecap="round" />
+                    <circle class="candle-wick-point candle-wick-hit" cx="0" cy="-43" r="24" />
+                    <circle class="candle-halo-glow" cx="0" cy="-52" r="30" fill="url(#c-flame-halo)" />
+                    <g class="candle-flame-wrap">
+                      <g class="candle-flame-physics">
+                        <g class="candle-flame-sway">
+                          <path d="M 0 -41 C -7 -45 -6 -56 0 -64 C 6 -56 7 -45 0 -41 Z" fill="url(#c-flame-grad)" />
+                          <path d="M 0 -43 C -3.2 -46 -2.8 -52 0 -56 C 2.8 -52 3.2 -46 0 -43 Z" fill="#FFFDF5" opacity="0.92" />
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+                <!-- Candle 2 -->
+                <g class="candle-outer candle-interactive" style="--c-delay: 0.692s; --f-delay: 0.22s">
+                  <g transform="translate(191, 246) rotate(-2.5)">
+                    <rect x="-4" y="-44" width="8" height="46" rx="2.5" fill="url(#candle-stripe-b)" stroke="rgba(40,22,14,0.35)" stroke-width="0.9" />
+                    <line class="candle-wick" x1="0" y1="-44" x2="0" y2="-51" stroke="#1E130D" stroke-width="1.8" stroke-linecap="round" />
+                    <circle class="candle-wick-point candle-wick-hit" cx="0" cy="-51" r="24" />
+                    <circle class="candle-halo-glow" cx="0" cy="-60" r="32" fill="url(#c-flame-halo)" />
+                    <g class="candle-flame-wrap">
+                      <g class="candle-flame-physics">
+                        <g class="candle-flame-sway">
+                          <path d="M 0 -49 C -7 -53 -6 -64 0 -72 C 6 -64 7 -53 0 -49 Z" fill="url(#c-flame-grad)" />
+                          <path d="M 0 -51 C -3.2 -54 -2.8 -60 0 -64 C 2.8 -60 3.2 -54 0 -51 Z" fill="#FFFDF5" opacity="0.92" />
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+                <!-- Candle 3 (center tallest) -->
+                <g class="candle-outer candle-interactive" style="--c-delay: 0.744s; --f-delay: 0.41s">
+                  <g transform="translate(210, 244) rotate(1)">
+                    <rect x="-4.2" y="-50" width="8.4" height="52" rx="2.5" fill="url(#candle-stripe-c)" stroke="rgba(40,22,14,0.35)" stroke-width="0.9" />
+                    <line class="candle-wick" x1="0" y1="-50" x2="0" y2="-57" stroke="#1E130D" stroke-width="1.8" stroke-linecap="round" />
+                    <circle class="candle-wick-point candle-wick-hit" cx="0" cy="-57" r="24" />
+                    <circle class="candle-halo-glow" cx="0" cy="-66" r="34" fill="url(#c-flame-halo)" />
+                    <g class="candle-flame-wrap">
+                      <g class="candle-flame-physics">
+                        <g class="candle-flame-sway">
+                          <path d="M 0 -55 C -7.5 -59 -6.2 -71 0 -79 C 6.2 -71 7.5 -59 0 -55 Z" fill="url(#c-flame-grad)" />
+                          <path d="M 0 -57 C -3.4 -60 -3 -66 0 -70 C 3 -66 3.4 -60 0 -57 Z" fill="#FFFDF5" opacity="0.94" />
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+                <!-- Candle 4 -->
+                <g class="candle-outer candle-interactive" style="--c-delay: 0.796s; --f-delay: 0.14s">
+                  <g transform="translate(229, 246) rotate(3.5)">
+                    <rect x="-4" y="-42" width="8" height="44" rx="2.5" fill="url(#candle-stripe-a)" stroke="rgba(40,22,14,0.35)" stroke-width="0.9" />
+                    <line class="candle-wick" x1="0" y1="-42" x2="0" y2="-49" stroke="#1E130D" stroke-width="1.8" stroke-linecap="round" />
+                    <circle class="candle-wick-point candle-wick-hit" cx="0" cy="-49" r="24" />
+                    <circle class="candle-halo-glow" cx="0" cy="-58" r="31" fill="url(#c-flame-halo)" />
+                    <g class="candle-flame-wrap">
+                      <g class="candle-flame-physics">
+                        <g class="candle-flame-sway">
+                          <path d="M 0 -47 C -7 -51 -6 -62 0 -70 C 6 -62 7 -51 0 -47 Z" fill="url(#c-flame-grad)" />
+                          <path d="M 0 -49 C -3.2 -52 -2.8 -58 0 -62 C 2.8 -58 3.2 -52 0 -49 Z" fill="#FFFDF5" opacity="0.92" />
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+                <!-- Candle 5 -->
+                <g class="candle-outer candle-interactive" style="--c-delay: 0.848s; --f-delay: 0.33s">
+                  <g transform="translate(248, 249) rotate(6.5)">
+                    <rect x="-4" y="-34" width="8" height="36" rx="2.5" fill="url(#candle-stripe-b)" stroke="rgba(40,22,14,0.35)" stroke-width="0.9" />
+                    <line class="candle-wick" x1="0" y1="-34" x2="0" y2="-41" stroke="#1E130D" stroke-width="1.8" stroke-linecap="round" />
+                    <circle class="candle-wick-point candle-wick-hit" cx="0" cy="-41" r="24" />
+                    <circle class="candle-halo-glow" cx="0" cy="-50" r="30" fill="url(#c-flame-halo)" />
+                    <g class="candle-flame-wrap">
+                      <g class="candle-flame-physics">
+                        <g class="candle-flame-sway">
+                          <path d="M 0 -39 C -7 -43 -6 -54 0 -62 C 6 -54 7 -43 0 -39 Z" fill="url(#c-flame-grad)" />
+                          <path d="M 0 -41 C -3.2 -44 -2.8 -50 0 -54 C 2.8 -50 3.2 -44 0 -41 Z" fill="#FFFDF5" opacity="0.92" />
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Bottom-Left Vintage Matchbox + Curved Arrow & Label -->
+            <div id="ceremony-matchbox-wrap" class="ceremony-matchbox-wrap">
+              <div class="ceremony-match-hint">
+                <div>
+                  <span class="ceremony-match-label">Maachis Jalayein</span>
+                  <span class="ceremony-match-sub">strike a match</span>
                 </div>
-                <div class="cake-top-tier">
-                  <div class="cake-icing"></div>
-                </div>
-                <div class="cake-bottom-tier">
-                  <div class="cake-sprinkles"></div>
-                </div>
-                <div class="cake-stand"></div>
+                <svg width="26" height="24" viewBox="0 0 26 24" fill="none" aria-hidden="true">
+                  <path d="M 2 5 Q 16 6 18 20 M 14 16 L 18 21 L 22 15" stroke="#F7EEDB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" />
+                </svg>
               </div>
+              <button
+                id="ceremony-matchbox-btn"
+                class="ceremony-matchbox-btn ceremony-matchbox-pulse"
+                type="button"
+                aria-label="Strike a match to light the candles"
+              >
+                <svg viewBox="0 0 132 76" fill="none">
+                  <!-- Pulled-out wooden tray with matchsticks -->
+                  <rect x="64" y="24" width="60" height="36" rx="2" fill="#B58958" stroke="#6E4B28" stroke-width="1.2" />
+                  <rect x="66" y="28" width="54" height="28" fill="#8D643B" />
+                  <!-- Tiny matchsticks & crimson tips -->
+                  <rect x="70" y="33" width="38" height="3.5" rx="1.5" fill="#E8CEA6" />
+                  <ellipse cx="110" cy="34.8" rx="4.2" ry="2.8" fill="#9E3323" />
+                  <rect x="70" y="40" width="42" height="3.5" rx="1.5" fill="#E0C398" />
+                  <ellipse cx="114" cy="41.8" rx="4.2" ry="2.8" fill="#8B281A" />
+                  <rect x="70" y="47" width="35" height="3.5" rx="1.5" fill="#E8CEA6" />
+                  <ellipse cx="107" cy="48.8" rx="4.2" ry="2.8" fill="#A63A28" />
+                  <!-- Outer box striker strip -->
+                  <rect x="6" y="56" width="84" height="10" rx="2" fill="#3B2318" stroke="#24140D" stroke-width="1" />
+                  <!-- Vintage illustrated outer cover -->
+                  <rect x="6" y="16" width="84" height="42" rx="3" fill="#D96B43" stroke="#7A3226" stroke-width="1.3" />
+                  <rect x="11" y="21" width="74" height="32" rx="2" fill="#F7EEDB" stroke="#8C482E" stroke-width="1.1" />
+                  <!-- Little match emblem -->
+                  <text x="48" y="37" text-anchor="middle" font-family="'Playfair Display', serif" font-weight="700" font-size="11.5" letter-spacing="1.4" fill="#3A2117">MATCHES</text>
+                  <text x="48" y="48" text-anchor="middle" font-family="'Caveat', cursive" font-weight="700" font-size="11" fill="#D96B43">make a wish</text>
+                </svg>
+              </button>
+            </div>
 
-              <div id="cake-blow-actions" class="cake-blow-actions">
+            <!-- Phase B & C Bottom Controls Dock -->
+            <div class="ceremony-controls">
+              <button id="ceremony-wish-btn" class="ceremony-pill-btn" type="button" hidden>
+                Wish Maang Li ✨
+              </button>
+
+              <div id="ceremony-blow-panel" class="ceremony-blow-panel" hidden>
+                <div class="blow-meter-head">
+                  <span class="blow-meter-label">Blow Strength</span>
+                  <span id="blow-meter-pct" class="blow-meter-pct">0%</span>
+                </div>
+                <div class="blow-meter-track">
+                  <div id="blow-meter-fill" class="blow-meter-fill"></div>
+                </div>
+                <p id="blow-status-text" class="blow-status-text"></p>
                 <button
-                  id="mic-blow-btn"
-                  class="btn-gradient btn-pulse"
+                  id="ceremony-tap-blow-btn"
+                  class="ceremony-pill-btn is-secondary"
                   type="button"
                 >
-                  Blow Into Mic 💨🎤
+                  Tap Karke Bujhayein
                 </button>
-                <button
-                  id="blow-candles-btn"
-                  class="btn-glass"
-                  type="button"
-                ></button>
-              </div>
-              <p id="mic-status" class="mic-status" hidden></p>
-
-              <div id="after-blow-box" class="after-blow-card glass-card" hidden>
-                <p id="after-blow-quote"></p>
               </div>
             </div>
 
-            <div class="stage-actions">
-              <button
-                id="reveal-next-btn"
-                class="btn-gradient"
-                type="button"
-                hidden
-              ></button>
+            <!-- SFX Mute Toggle -->
+            <button
+              id="ceremony-sfx-btn"
+              class="ceremony-sfx-btn"
+              type="button"
+              aria-label="Mute SFX"
+            >🔊</button>
+
+            <!-- Plain Outer Fixed Matchstick Cursor (translate3d ONLY here!) -->
+            <div id="match-cursor" class="match-cursor" aria-hidden="true">
+              <div class="match-cursor-inner">
+                <div class="match-flame-halo"></div>
+                <div class="match-flame"></div>
+                <div class="match-stick-head"></div>
+                <div class="match-stick-wood"></div>
+              </div>
+            </div>
+
+            <!-- Full-Viewport 60fps HTML5 Canvas VFX Overlay -->
+            <canvas id="ceremony-vfx-canvas" class="ceremony-vfx-canvas" aria-hidden="true"></canvas>
+
+            <!-- Subtle Film/Paper Grain Overlay (feTurbulence) -->
+            <svg class="ceremony-grain" aria-hidden="true">
+              <filter id="ceremony-noise-filter">
+                <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+                <feColorMatrix type="saturate" values="0" />
+              </filter>
+              <rect width="100%" height="100%" filter="url(#ceremony-noise-filter)" />
+            </svg>
+
+            <!-- Phase D Outro -->
+            <div id="ceremony-outro" class="ceremony-outro" hidden>
+              <span class="ceremony-outro-badge">Candlelight Ceremony Complete</span>
+              <h2 class="ceremony-outro-title">Wish Maang Li?</h2>
+              <p id="ceremony-outro-quote" class="ceremony-outro-quote"></p>
+              <div class="ceremony-outro-actions">
+                <button id="ceremony-next-slide-btn" class="ceremony-pill-btn" type="button" hidden>
+                  Next Surprise →
+                </button>
+                <button id="ceremony-replay-btn" class="ceremony-pill-btn is-secondary" type="button">
+                  Dobara Jalayein ↺
+                </button>
+              </div>
             </div>
           </div>
         </section>
@@ -502,8 +908,9 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
-    <!-- Decoupled Client Config & Application Controller -->
-    <script src="config.js?v=20261205"></script>
-    <script src="app.js?v=20261205"></script>
+    <!-- Decoupled Client Config, Cake Ceremony Module & Application Controller -->
+    <script src="config.js?v=20261228c"></script>
+    <script src="cake-ceremony.js?v=20261228c"></script>
+    <script src="app.js?v=20261228c"></script>
   </body>
 </html>

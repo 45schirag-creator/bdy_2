@@ -1,0 +1,1191 @@
+/* ==========================================================================
+   BOUTIQUE INDIE-STORYBOOK INTERACTIVE BIRTHDAY CAKE CEREMONY
+   Full-Viewport 100vw x 100dvh Dark Cozy Room + Dynamic Lighting + Entrance
+   ========================================================================== */
+
+/* Multi-slide isolation guard: never bleed when slide is inactive */
+section.cake-slide:not(.is-active) .ceremony-stage {
+  display: none !important;
+}
+
+section.cake-slide.is-active {
+  padding: 0;
+  z-index: 10;
+}
+
+/* Custom Properties & Stage Container */
+.ceremony-stage {
+  --c-bg: #14110f;
+  --c-cream: #f7eedb;
+  --c-cream-soft: rgba(247, 238, 219, 0.78);
+  --c-terra: #d96b43;
+  --c-terra-deep: #b84e2b;
+  --c-gold: #ffb84d;
+  --c-gold-hi: #ffe0a3;
+  --c-sage: #8fa68e;
+  --c-rose: #c98c8e;
+  --c-butter: #e5c97b;
+  --c-slate: #7f96a3;
+  --c-light: 0; /* progressive lighting 0 -> 1 */
+  --c-blow-tilt: 0deg;
+  --c-blow-stretch: 1;
+  --c-blow-scale: 1;
+
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--c-bg);
+  color: var(--c-cream);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  z-index: 20;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ceremony-stage.is-carrying-match,
+.ceremony-stage.is-carrying-match * {
+  touch-action: none !important;
+  cursor: none !important;
+}
+
+/* Deep Cozy Room Backdrop & Progressive Candlelight Warmth */
+.ceremony-room-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 78% 66% at 50% 60%,
+    #291e18 0%,
+    #1b1410 46%,
+    #120e0c 100%
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ceremony-room-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 62% 52% at 50% 54%,
+    rgba(255, 184, 77, 0.34) 0%,
+    rgba(217, 107, 67, 0.16) 42%,
+    rgba(20, 17, 15, 0) 76%
+  );
+  opacity: calc(0.06 + var(--c-light) * 0.94);
+  transition: opacity 0.55s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Subtle Wainscoting Wood Panel Along Lower Wall */
+.ceremony-wainscot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18dvh;
+  height: 30dvh;
+  background-color: #17110e;
+  background-image: linear-gradient(
+      to bottom,
+      rgba(255, 224, 163, 0.08) 0%,
+      rgba(0, 0, 0, 0.25) 6px,
+      transparent 16px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.26) 0px,
+      rgba(0, 0, 0, 0.26) 2px,
+      rgba(255, 224, 163, 0.025) 2px,
+      rgba(255, 224, 163, 0.025) 7px,
+      rgba(255, 255, 255, 0.015) 7px,
+      rgba(255, 255, 255, 0.015) 86px,
+      rgba(0, 0, 0, 0.3) 86px,
+      rgba(0, 0, 0, 0.3) 90px
+    );
+  border-top: 4px solid #2b1d16;
+  box-shadow: inset 0 2px 0 rgba(255, 224, 163, 0.08),
+    0 -10px 26px rgba(0, 0, 0, 0.35);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ceremony-wainscot::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12px;
+  height: 2px;
+  background: rgba(255, 224, 163, 0.06);
+}
+
+/* Perspective Walnut Wooden Table (Full 100vw) */
+.ceremony-table-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(132px, 23dvh, 210px);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.ceremony-table-top {
+  position: absolute;
+  left: -4vw;
+  right: -4vw;
+  top: 0;
+  height: 62%;
+  background: linear-gradient(
+    to bottom,
+    #523829 0%,
+    #4c3426 24%,
+    #3a271c 68%,
+    #2f1f16 100%
+  );
+  background-image: repeating-linear-gradient(
+      90deg,
+      rgba(255, 224, 163, 0.018) 0px,
+      rgba(255, 224, 163, 0.018) 38px,
+      rgba(0, 0, 0, 0.06) 38px,
+      rgba(0, 0, 0, 0.06) 76px
+    ),
+    linear-gradient(
+      to bottom,
+      #523829 0%,
+      #4c3426 24%,
+      #3a271c 68%,
+      #2f1f16 100%
+    );
+  transform: perspective(600px) rotateX(16deg);
+  transform-origin: bottom center;
+  box-shadow: inset 0 2px 0 rgba(255, 224, 163, 0.14),
+    0 -8px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Dynamic warm radial light pool on tabletop */
+.ceremony-table-light-pool {
+  position: absolute;
+  left: 50%;
+  top: 20%;
+  width: min(76vw, 560px);
+  height: 80%;
+  transform: translate(-50%, -26%);
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(255, 224, 163, 0.5) 0%,
+    rgba(255, 184, 77, 0.24) 36%,
+    rgba(217, 107, 67, 0.08) 60%,
+    transparent 76%
+  );
+  opacity: calc(0.05 + var(--c-light) * 0.92);
+  transition: opacity 0.55s ease;
+  mix-blend-mode: screen;
+}
+
+.ceremony-table-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 59%;
+  height: 16px;
+  background: linear-gradient(
+    to bottom,
+    #3d281c 0%,
+    #24160f 55%,
+    #180f0a 100%
+  );
+  border-top: 1px solid rgba(255, 224, 163, 0.1);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65);
+}
+
+.ceremony-table-under {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(59% + 16px);
+  bottom: 0;
+  background: linear-gradient(to bottom, #0d0907 0%, #090605 100%);
+}
+
+/* Subtle Film / Paper Grain Overlay */
+.ceremony-grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 48;
+}
+
+/* Full-Viewport Top Decor (Bunting Jhallar + Fairy Lights) */
+.ceremony-top-decor {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 46px);
+  left: 0;
+  width: 100%;
+  height: clamp(84px, 13.5dvh, 118px);
+  z-index: 8;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.ceremony-top-decor svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.bunting-group {
+  transform-box: fill-box;
+  transform-origin: top center;
+}
+
+.fairy-bulb-group {
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.fairy-halo {
+  opacity: calc(0.28 + var(--c-light) * 0.72);
+  transition: opacity 0.6s ease;
+}
+
+/* Upper-Left Vintage Felt Pennant Banner */
+.ceremony-pennant {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + clamp(104px, 15dvh, 138px));
+  left: clamp(10px, 3vw, 42px);
+  width: clamp(118px, 24vw, 178px);
+  height: auto;
+  z-index: 9;
+  pointer-events: none;
+  transform-origin: left top;
+}
+
+.ceremony-pennant svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
+}
+
+.pennant-text {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  fill: #f7eedb;
+  font-size: 13px;
+}
+
+/* Top Prompt & UI Overlay */
+.ceremony-prompt-wrap {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + clamp(116px, 16.5dvh, 148px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 560px);
+  text-align: center;
+  z-index: 26;
+  pointer-events: none;
+}
+
+.ceremony-prompt-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.42rem, 4.7vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--c-cream);
+  text-shadow: 0 3px 20px rgba(0, 0, 0, 0.72),
+    0 0 28px rgba(255, 184, 77, calc(var(--c-light) * 0.36));
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.ceremony-prompt-sub {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(0.98rem, 2.9vw, 1.24rem);
+  font-weight: 500;
+  color: var(--c-cream-soft);
+  margin-top: 0.25rem;
+  letter-spacing: 0.015em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+  transition: opacity 0.35s ease;
+}
+
+.ceremony-prompt-swap {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.ceremony-lit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.48rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--c-gold-hi);
+  background: rgba(20, 14, 11, 0.7);
+  border: 1px solid rgba(255, 224, 163, 0.26);
+  backdrop-filter: blur(8px);
+}
+
+/* Main Centerpiece SVG Stage (Balloons, Gifts, 2-Tier Cake & 5 Candles) */
+.ceremony-scene-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(40px, 7.6dvh, 74px);
+  transform: translateX(-50%);
+  width: min(100vw, 560px);
+  height: min(68dvh, 560px);
+  z-index: 12;
+  pointer-events: none;
+}
+
+.ceremony-scene-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Interactive candle hit area */
+.candle-interactive {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.ceremony-stage.is-carrying-match .candle-interactive {
+  cursor: none;
+}
+
+.candle-halo-glow {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.candle-outer.is-lit .candle-halo-glow {
+  opacity: 1;
+}
+
+.candle-flame-wrap {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transition: opacity 0.26s ease;
+}
+
+.candle-outer.is-lit .candle-flame-wrap {
+  opacity: 1;
+}
+
+/* Real-time blow physics on the flame wrapper */
+.candle-flame-physics {
+  transform-box: fill-box;
+  transform-origin: 50% 96%;
+  transform: rotate(var(--c-blow-tilt)) scaleX(var(--c-blow-scale))
+    scaleY(var(--c-blow-stretch));
+  transition: transform 0.08s linear;
+}
+
+.candle-flame-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 94%;
+  animation: ceremonyFlameSway 1.05s ease-in-out var(--f-delay, 0s) infinite
+    alternate;
+}
+
+@keyframes ceremonyFlameSway {
+  0% {
+    transform: rotate(-2.8deg) scaleY(0.97) scaleX(0.98);
+  }
+  45% {
+    transform: rotate(2.4deg) scaleY(1.05) scaleX(1.02);
+  }
+  100% {
+    transform: rotate(-1.5deg) scaleY(1.08) scaleX(0.96);
+  }
+}
+
+.candle-wick-hit {
+  fill: transparent;
+  pointer-events: auto;
+}
+
+.candle-outer.is-lit .candle-wick {
+  stroke: #3b2416;
+}
+
+/* Balloon idle bob on INNER <g> so entrance animation never conflicts */
+.balloon-bob {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+/* Matchbox & Handwritten Label (Bottom-Left of Table) */
+.ceremony-matchbox-wrap {
+  position: absolute;
+  left: clamp(10px, 4.5vw, 54px);
+  bottom: clamp(18px, 4.2dvh, 42px);
+  z-index: 28;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.ceremony-matchbox-btn {
+  position: relative;
+  width: clamp(92px, 21vw, 122px);
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.35s ease;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.58));
+}
+
+.ceremony-matchbox-btn:hover {
+  transform: scale(1.05) rotate(-1deg);
+}
+
+.ceremony-matchbox-btn:active {
+  transform: scale(0.95);
+}
+
+.ceremony-matchbox-btn.is-dimmed {
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.ceremony-match-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-bottom: 2px;
+  pointer-events: none;
+}
+
+.ceremony-match-label {
+  font-family: "Caveat", cursive;
+  font-size: clamp(1.08rem, 3vw, 1.32rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--c-cream);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+  text-align: center;
+}
+
+.ceremony-match-sub {
+  display: block;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 0.78rem;
+  color: var(--c-gold-hi);
+  opacity: 0.85;
+  margin-top: 1px;
+}
+
+.ceremony-matchbox-pulse {
+  animation: matchInvitePulse 2.1s ease-in-out infinite;
+}
+
+@keyframes matchInvitePulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.58))
+      drop-shadow(0 0 0 rgba(255, 184, 77, 0));
+  }
+  50% {
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.58))
+      drop-shadow(0 0 18px rgba(255, 184, 77, 0.58));
+  }
+}
+
+/* Matchstick Cursor: translate3d strictly on plain outer fixed div! */
+.match-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0;
+  will-change: transform;
+}
+
+.match-cursor.is-visible {
+  opacity: 1;
+}
+
+.match-cursor-inner {
+  position: relative;
+  width: 10px;
+  height: 68px;
+  transform: translate(-5px, -16px) rotate(-26deg);
+  transform-origin: 5px 16px;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.match-cursor.is-fading .match-cursor-inner {
+  opacity: 0;
+  transform: translate(-5px, -24px) rotate(-18deg) scale(0.6);
+}
+
+.match-stick-wood {
+  position: absolute;
+  left: 3px;
+  top: 15px;
+  width: 4.5px;
+  height: 54px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #deb887, #c2935b 55%, #8b5f35);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.match-stick-head {
+  position: absolute;
+  left: 1.5px;
+  top: 9px;
+  width: 7.5px;
+  height: 9px;
+  border-radius: 50% 50% 42% 42%;
+  background: radial-gradient(circle at 35% 30%, #e07a5f, #8b2e1d 65%, #3d120a);
+}
+
+.match-flame-halo {
+  position: absolute;
+  left: -21px;
+  top: -22px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 224, 163, 0.72) 0%,
+    rgba(255, 184, 77, 0.32) 42%,
+    transparent 74%
+  );
+  animation: matchHaloPulse 0.16s ease-in-out infinite alternate;
+}
+
+.match-flame {
+  position: absolute;
+  left: -3px;
+  top: -12px;
+  width: 16px;
+  height: 24px;
+  border-radius: 50% 50% 46% 46% / 68% 68% 32% 32%;
+  background: radial-gradient(
+    circle at 50% 72%,
+    #fffdf5 0%,
+    #ffe0a3 28%,
+    #ffb84d 58%,
+    #d96b43 85%,
+    transparent 100%
+  );
+  box-shadow: 0 0 18px rgba(255, 184, 77, 0.9);
+  transform-origin: center bottom;
+  animation: matchFlameFlicker 0.12s ease-in-out infinite alternate;
+}
+
+.match-flame::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 6px;
+  height: 7px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgba(96, 165, 250, 0.72);
+  filter: blur(0.8px);
+}
+
+@keyframes matchFlameFlicker {
+  0% {
+    transform: rotate(-8deg) scaleY(0.94) scaleX(0.92);
+  }
+  100% {
+    transform: rotate(7deg) scaleY(1.08) scaleX(1.05);
+  }
+}
+
+@keyframes matchHaloPulse {
+  from {
+    transform: scale(0.94);
+    opacity: 0.85;
+  }
+  to {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+/* Full-Viewport 60fps HTML5 Canvas VFX Overlay */
+.ceremony-vfx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 44;
+}
+
+/* Bottom Controls Dock (Phase B Wish Button & Phase C Blow Meter) */
+.ceremony-controls {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(16px, 3.8dvh, 36px);
+  transform: translateX(-50%);
+  width: min(88vw, 390px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.52rem;
+  z-index: 32;
+}
+
+.ceremony-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.78rem 1.75rem;
+  border-radius: 999px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #1f140d;
+  background: linear-gradient(135deg, #ffe0a3 0%, #ffb84d 45%, #d96b43 100%);
+  box-shadow: 0 10px 28px rgba(217, 107, 67, 0.42),
+    0 0 24px rgba(255, 184, 77, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(255, 224, 163, 0.55);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+}
+
+.ceremony-pill-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.ceremony-pill-btn:active {
+  transform: scale(0.95);
+}
+
+.ceremony-pill-btn.is-secondary {
+  color: var(--c-cream);
+  background: rgba(34, 24, 18, 0.85);
+  border: 1px solid rgba(247, 238, 219, 0.32);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  font-size: 0.86rem;
+  padding: 0.62rem 1.35rem;
+}
+
+.ceremony-pill-btn.is-secondary:hover {
+  border-color: var(--c-gold);
+}
+
+.ceremony-pill-btn.is-highlighted {
+  color: #1f140d;
+  background: linear-gradient(135deg, #ffe0a3 0%, #ffb84d 45%, #d96b43 100%);
+  border-color: rgba(255, 224, 163, 0.75);
+  box-shadow: 0 0 28px rgba(255, 184, 77, 0.52);
+  animation: matchInvitePulse 1.8s ease-in-out infinite;
+}
+
+/* Blow Strength Meter */
+.ceremony-blow-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.9rem 0.75rem;
+  border-radius: 18px;
+  background: rgba(20, 14, 11, 0.76);
+  border: 1px solid rgba(255, 224, 163, 0.24);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.blow-meter-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+}
+
+.blow-meter-label {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--c-cream);
+}
+
+.blow-meter-pct {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--c-gold-hi);
+}
+
+.blow-meter-track {
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(247, 238, 219, 0.14);
+  overflow: hidden;
+  border: 1px solid rgba(247, 238, 219, 0.12);
+}
+
+.blow-meter-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffb84d 0%, #ffe0a3 45%, #d96b43 100%);
+  box-shadow: 0 0 12px rgba(255, 184, 77, 0.65);
+  transition: width 0.08s linear;
+}
+
+.blow-status-text {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--c-gold-hi);
+  min-height: 1.15em;
+  text-align: center;
+}
+
+/* Tiny Mute SFX Toggle (Bottom-Right Corner) */
+.ceremony-sfx-btn {
+  position: absolute;
+  right: clamp(12px, 3vw, 24px);
+  bottom: clamp(14px, 3vw, 24px);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(20, 14, 11, 0.72);
+  border: 1px solid rgba(247, 238, 219, 0.22);
+  color: var(--c-cream);
+  font-size: 0.85rem;
+  display: grid;
+  place-items: center;
+  z-index: 46;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.ceremony-sfx-btn:hover {
+  border-color: var(--c-gold);
+}
+
+/* Phase D Outro Overlay (Fades in after 1.8s) */
+.ceremony-outro {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 60% at 50% 48%,
+    rgba(38, 26, 20, 0.96) 0%,
+    rgba(16, 12, 10, 0.98) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  z-index: 49;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.85s ease;
+}
+
+.ceremony-outro.is-shown {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ceremony-outro-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-gold-hi);
+  margin-bottom: 0.65rem;
+  opacity: 0.9;
+}
+
+.ceremony-outro-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  font-weight: 700;
+  color: var(--c-cream);
+  margin-bottom: 0.5rem;
+  text-shadow: 0 4px 28px rgba(255, 184, 77, 0.25);
+}
+
+.ceremony-outro-quote {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.12rem, 3.6vw, 1.42rem);
+  line-height: 1.5;
+  color: var(--c-cream-soft);
+  max-width: 440px;
+  margin-bottom: 1.4rem;
+}
+
+.ceremony-outro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+/* ==========================================================================
+   CHOREOGRAPHED 2-SECOND ENTRANCE BUILDUP ANIMATION
+   1) 0.00s - 0.50s: Jhallar drops, pennant slides in, bulbs ignite L->R
+   2) 0.50s - 1.00s: Cake pops, 5 candles pop (0.64s, 52ms stagger), gifts pop
+   3) 1.00s - 1.65s: 6 balloons rise alternating L/R (100ms stagger)
+   4) 1.65s - 2.10s: Prompt & matchbox pop in with gentle invite pulse
+   ========================================================================== */
+
+/* Hidden initial states before .is-entered plays */
+.ceremony-stage.is-preenter .bunting-group {
+  transform: translateY(-48px);
+  opacity: 0;
+}
+
+.ceremony-stage.is-preenter .ceremony-pennant {
+  transform: translateX(-56px) rotate(-12deg);
+  opacity: 0;
+}
+
+.ceremony-stage.is-preenter .fairy-bulb-group {
+  transform: scale(0.6);
+  opacity: 0;
+}
+
+.ceremony-stage.is-preenter .cake-outer {
+  transform: translateY(42px) scale(0.7);
+  opacity: 0;
+}
+
+.ceremony-stage.is-preenter .candle-outer {
+  transform: translateY(20px) scale(0.5);
+  opacity: 0;
+}
+
+.ceremony-stage.is-preenter .gift-left,
+.ceremony-stage.is-preenter .gift-right {
+  transform: translateY(26px) scale(0.72);
+  opacity: 0;
+}
+
+.ceremony-stage.is-preenter .balloon-enter {
+  transform: translateY(140px) scale(0.85);
+  opacity: 0;
+}
+
+.ceremony-stage.is-preenter .ceremony-prompt-wrap {
+  transform: translate(-50%, 14px);
+  opacity: 0;
+}
+
+.ceremony-stage.is-preenter .ceremony-matchbox-wrap {
+  transform: translateY(20px) scale(0.84);
+  opacity: 0;
+}
+
+/* Playback classes triggered inside requestAnimationFrame */
+.ceremony-stage.is-entered .bunting-group {
+  animation: buntingDrop 0.48s cubic-bezier(0.22, 1.15, 0.36, 1) forwards,
+    buntingSway 4.8s ease-in-out 0.55s infinite alternate;
+}
+
+.ceremony-stage.is-entered .ceremony-pennant {
+  animation: pennantSlideIn 0.48s cubic-bezier(0.22, 1.25, 0.36, 1) 0.08s
+      forwards,
+    pennantSway 5.4s ease-in-out 0.6s infinite alternate;
+}
+
+.ceremony-stage.is-entered .fairy-bulb-group {
+  animation: bulbIgnite 0.28s cubic-bezier(0.22, 1.32, 0.36, 1)
+      var(--b-delay, 0s) forwards,
+    bulbTwinkle 2.6s ease-in-out calc(var(--b-delay, 0s) + 0.4s) infinite
+      alternate;
+}
+
+.ceremony-stage.is-entered .cake-outer {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: cakeSpringIn 0.5s cubic-bezier(0.22, 1.32, 0.36, 1) 0.5s forwards;
+}
+
+.ceremony-stage.is-entered .candle-outer {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: candlePopIn 0.34s cubic-bezier(0.22, 1.32, 0.36, 1)
+    var(--c-delay, 0.64s) forwards;
+}
+
+.ceremony-stage.is-entered .gift-left {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: giftPopIn 0.36s cubic-bezier(0.22, 1.28, 0.36, 1) 0.72s forwards;
+}
+
+.ceremony-stage.is-entered .gift-right {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: giftPopIn 0.36s cubic-bezier(0.22, 1.28, 0.36, 1) 0.82s forwards;
+}
+
+.ceremony-stage.is-entered .balloon-enter {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: balloonRiseIn 0.58s cubic-bezier(0.22, 1.25, 0.36, 1)
+    var(--bl-delay, 1s) forwards;
+}
+
+.ceremony-stage.is-entered .balloon-bob {
+  animation: balloonIdleBob var(--bl-dur, 4.2s) ease-in-out
+    calc(var(--bl-delay, 1s) + 0.58s) infinite alternate;
+}
+
+.ceremony-stage.is-entered .ceremony-prompt-wrap {
+  animation: promptFadeUp 0.44s cubic-bezier(0.22, 1, 0.36, 1) 1.65s forwards;
+}
+
+.ceremony-stage.is-entered .ceremony-matchbox-wrap {
+  animation: matchboxPopIn 0.44s cubic-bezier(0.22, 1.3, 0.36, 1) 1.72s forwards;
+}
+
+/* Entrance Keyframes */
+@keyframes buntingDrop {
+  0% {
+    transform: translateY(-48px) rotate(-2deg);
+    opacity: 0;
+  }
+  70% {
+    transform: translateY(4px) rotate(1.4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes buntingSway {
+  from {
+    transform: translateY(0) rotate(-0.7deg);
+  }
+  to {
+    transform: translateY(0) rotate(0.7deg);
+  }
+}
+
+@keyframes pennantSlideIn {
+  0% {
+    transform: translateX(-56px) rotate(-14deg);
+    opacity: 0;
+  }
+  72% {
+    transform: translateX(4px) rotate(3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes pennantSway {
+  from {
+    transform: rotate(-1.5deg);
+  }
+  to {
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes bulbIgnite {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes bulbTwinkle {
+  from {
+    opacity: 0.78;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes cakeSpringIn {
+  0% {
+    transform: translateY(42px) scale(0.7);
+    opacity: 0;
+  }
+  68% {
+    transform: translateY(-6px) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes candlePopIn {
+  0% {
+    transform: translateY(20px) scale(0.5);
+    opacity: 0;
+  }
+  70% {
+    transform: translateY(-4px) scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes giftPopIn {
+  0% {
+    transform: translateY(26px) scale(0.72);
+    opacity: 0;
+  }
+  70% {
+    transform: translateY(-4px) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes balloonRiseIn {
+  0% {
+    transform: translateY(140px) scale(0.85);
+    opacity: 0;
+  }
+  72% {
+    transform: translateY(-8px) scale(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes balloonIdleBob {
+  from {
+    transform: translateY(0) rotate(-1.8deg);
+  }
+  to {
+    transform: translateY(-9px) rotate(1.8deg);
+  }
+}
+
+@keyframes promptFadeUp {
+  0% {
+    transform: translate(-50%, 14px);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes matchboxPopIn {
+  0% {
+    transform: translateY(20px) scale(0.84);
+    opacity: 0;
+  }
+  70% {
+    transform: translateY(-4px) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive tweaks for compact mobile screens */
+@media (max-width: 520px) {
+  .ceremony-top-decor {
+    top: calc(env(safe-area-inset-top) + 42px);
+    height: 78px;
+  }
+  .ceremony-pennant {
+    top: calc(env(safe-area-inset-top) + 92px);
+    width: 108px;
+    left: 10px;
+  }
+  .ceremony-prompt-wrap {
+    top: calc(env(safe-area-inset-top) + 126px);
+  }
+  .ceremony-scene-wrap {
+    height: min(62dvh, 470px);
+    bottom: 44px;
+  }
+  .ceremony-matchbox-wrap {
+    left: 8px;
+    bottom: 14px;
+  }
+  .ceremony-matchbox-btn {
+    width: 88px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ceremony-stage.is-entered .bunting-group,
+  .ceremony-stage.is-entered .ceremony-pennant,
+  .ceremony-stage.is-entered .fairy-bulb-group,
+  .ceremony-stage.is-entered .balloon-bob,
+  .candle-flame-sway,
+  .match-flame,
+  .match-flame-halo,
+  .ceremony-matchbox-pulse {
+    animation: none !important;
+  }
+}

@@ -21,12 +21,14 @@
   let resetFns = [];
   let onPhotosEnter = null;
   let onVideoLeave = null;
+  let onRevealEnter = null;
+  let onRevealLeave = null;
 
   // --------------------------------------------------------------------------
   // 1. THEME & BOKEH BACKGROUND
   // --------------------------------------------------------------------------
   function initThemeAndBokeh() {
-    const valid = ["midnight-neon-rose", "sunset-peach", "cyber-party"];
+    const valid = ["midnight-neon-rose", "sunset-peach", "cyber-party", "navy-ivory"];
     const theme = valid.includes(cfg.theme) ? cfg.theme : "midnight-neon-rose";
     document.documentElement.setAttribute("data-theme", theme);
 
@@ -207,7 +209,12 @@
       }
     });
 
-    return { start, pause, isPlaying, setTempoAndVolume };
+    const isMuted = () => bgAudio.muted;
+    const setMuted = (muted) => {
+      bgAudio.muted = Boolean(muted);
+    };
+
+    return { start, pause, isPlaying, setTempoAndVolume, isMuted, setMuted };
   }
 
   // --------------------------------------------------------------------------
@@ -260,9 +267,13 @@
       onVideoLeave();
     }
 
+    if (prevKey === "reveal" && key !== "reveal" && typeof onRevealLeave === "function") {
+      onRevealLeave();
+    }
+
     if (audioCtrl && typeof audioCtrl.setTempoAndVolume === "function") {
       if (key === "reveal") {
-        audioCtrl.setTempoAndVolume(0.85, 0.18);
+        audioCtrl.setTempoAndVolume(0.9, 0.22);
       } else {
         audioCtrl.setTempoAndVolume(1.0, 0.8);
       }
@@ -281,6 +292,10 @@
 
     if (key === "photos" && typeof onPhotosEnter === "function") {
       onPhotosEnter();
+    }
+
+    if (key === "reveal" && typeof onRevealEnter === "function") {
+      onRevealEnter();
     }
 
     if (key === "finale") {
@@ -392,204 +407,30 @@
   }
 
   // --------------------------------------------------------------------------
-  // 6. STAGE 2 — MAIN CHARACTER ENTRY + CAKE & CANDLES
+  // 6. STAGE 2 — INTERACTIVE BIRTHDAY CAKE CEREMONY (Delegate to module)
   // --------------------------------------------------------------------------
   function setupReveal() {
     const r = cfg.recipient || {};
     const name = hasText(r.name) ? r.name.trim() : "You";
     document.title = `Happy Birthday, ${name} 🎉`;
 
-    $("stage-reveal").hidden = false;
-    $("reveal-name").textContent = name;
+    const stageEl = $("stage-reveal");
+    if (!stageEl) return false;
+    stageEl.hidden = false;
 
-    const milestoneEl = $("reveal-milestone");
-    if (hasText(r.ageOrMilestone)) {
-      milestoneEl.textContent = r.ageOrMilestone.trim();
-      milestoneEl.hidden = false;
-    }
-
-    const nickEl = $("reveal-nickname");
-    if (hasText(r.nickname)) {
-      nickEl.textContent = r.nickname.trim();
-      nickEl.hidden = false;
-    }
-
-    const tagEl = $("reveal-tagline");
-    if (hasText(r.heroTagline)) {
-      tagEl.textContent = r.heroTagline.trim();
-    } else {
-      tagEl.hidden = true;
-    }
-
-    const cm = cfg.cakeMoment || {};
-    const cakeBox = $("cake-moment-box");
-    const cakeGraphic = $("cake-graphic");
-    const blowActions = $("cake-blow-actions");
-    const blowBtn = $("blow-candles-btn");
-    const micBtn = $("mic-blow-btn");
-    const micStatus = $("mic-status");
-    const afterBox = $("after-blow-box");
-    const afterQuote = $("after-blow-quote");
-    const nextBtn = $("reveal-next-btn");
-
-    nextBtn.textContent = hasText(cm.nextButtonText)
-      ? cm.nextButtonText.trim()
-      : "Next Surprise →";
-
-    const hasMore = () => currentIdx + 1 < activeStages.length;
-
-    if (cm.enabled) {
-      cakeBox.hidden = false;
-      blowBtn.textContent = hasText(cm.promptText)
-        ? cm.promptText.trim()
-        : "Tap To Make A Wish & Blow Candles 🎂";
-      afterQuote.textContent = hasText(cm.afterBlowQuote)
-        ? cm.afterBlowQuote.trim()
-        : "Wish sealed! Happy Birthday! ✨";
-
-      let blown = false;
-      let micStream = null;
-      let micCtx = null;
-      let micRaf = 0;
-
-      function stopMic() {
-        if (micRaf) {
-          cancelAnimationFrame(micRaf);
-          micRaf = 0;
-        }
-        if (micStream) {
-          micStream.getTracks().forEach((t) => t.stop());
-          micStream = null;
-        }
-        if (micCtx) {
-          micCtx.close().catch(() => {});
-          micCtx = null;
-        }
-        micBtn.disabled = false;
-        micBtn.textContent = "Blow Into Mic 💨🎤";
-      }
-
-      function extinguishCandles(clientX, clientY) {
-        if (blown) return;
-        blown = true;
-        stopMic();
-        if (audioCtrl && typeof audioCtrl.setTempoAndVolume === "function") {
-          audioCtrl.setTempoAndVolume(0.92, 0.45);
-        }
-        cakeGraphic.classList.remove("is-flickering");
-        cakeGraphic.classList.add("is-blown");
-        blowActions.hidden = true;
-        micStatus.hidden = true;
-        afterBox.hidden = false;
-        if (hasMore()) nextBtn.hidden = false;
-
-        setTimeout(() => {
-          fireBurstAt(clientX, clientY);
-          setTimeout(() => fireDualCannons(), 180);
-        }, 320);
-
-        if (hasGSAP()) {
-          window.gsap.fromTo(
-            [afterBox, nextBtn],
-            { opacity: 0, scale: 0.85, y: 12 },
-            {
-              opacity: 1,
-              scale: 1,
-              y: 0,
-              duration: 0.5,
-              stagger: 0.1,
-              ease: "back.out(1.7)",
-            }
-          );
-        }
-      }
-
-      blowBtn.addEventListener("click", (e) => {
-        extinguishCandles(e.clientX, e.clientY);
+    if (typeof window.initCakeCeremony === "function") {
+      const api = window.initCakeCeremony({
+        stageEl,
+        config: cfg,
+        getAudioCtrl: () => audioCtrl,
+        onNext: nextStage,
+        hasMore: () => currentIdx + 1 < activeStages.length,
       });
-
-      micBtn.addEventListener("click", async () => {
-        if (blown || micStream) return;
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          micStatus.textContent = "Mic not supported here — tap the button above! 🎂";
-          micStatus.hidden = false;
-          return;
-        }
-
-        try {
-          micBtn.disabled = true;
-          micBtn.textContent = "Listening... 💨";
-          micStatus.textContent = "Blow into your mic to extinguish the candles!";
-          micStatus.hidden = false;
-          if (audioCtrl && typeof audioCtrl.setTempoAndVolume === "function") {
-            audioCtrl.setTempoAndVolume(0.85, 0.04);
-          }
-
-          micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          micCtx = new AudioCtx();
-          const source = micCtx.createMediaStreamSource(micStream);
-          const analyser = micCtx.createAnalyser();
-          analyser.fftSize = 256;
-          source.connect(analyser);
-
-          const data = new Uint8Array(analyser.frequencyBinCount);
-          let blowFrames = 0;
-
-          const checkBlow = () => {
-            if (blown || !micStream) return;
-            analyser.getByteFrequencyData(data);
-            // Average low-to-mid frequency energy where blowing wind sits
-            let sum = 0;
-            const bins = Math.min(24, data.length);
-            for (let i = 0; i < bins; i++) sum += data[i];
-            const avg = sum / bins;
-
-            if (avg > 28 && !blown) {
-              cakeGraphic.classList.add("is-flickering");
-            } else {
-              cakeGraphic.classList.remove("is-flickering");
-            }
-
-            if (avg > 52) {
-              blowFrames++;
-              if (blowFrames >= 4) {
-                const rect = cakeGraphic.getBoundingClientRect();
-                extinguishCandles(
-                  rect.left + rect.width / 2,
-                  rect.top + rect.height / 3
-                );
-                return;
-              }
-            } else {
-              blowFrames = Math.max(0, blowFrames - 1);
-            }
-            micRaf = requestAnimationFrame(checkBlow);
-          };
-
-          micRaf = requestAnimationFrame(checkBlow);
-        } catch (_err) {
-          stopMic();
-          micStatus.textContent = "Mic permission denied — tap the button above to blow! 🎂";
-          micStatus.hidden = false;
-        }
-      });
-
-      resetFns.push(() => {
-        blown = false;
-        stopMic();
-        cakeGraphic.classList.remove("is-flickering");
-        cakeGraphic.classList.remove("is-blown");
-        blowActions.hidden = false;
-        micStatus.hidden = true;
-        afterBox.hidden = true;
-        nextBtn.hidden = true;
-      });
-    } else {
-      nextBtn.hidden = !hasMore();
+      onRevealEnter = api.enter;
+      onRevealLeave = api.leave;
+      resetFns.push(api.reset);
     }
 
-    nextBtn.addEventListener("click", nextStage);
     return true;
   }
 
