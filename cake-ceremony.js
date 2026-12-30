@@ -1076,6 +1076,7 @@
       phase = "A";
       lastAutoLitAt = 0;
       ceremony.classList.remove("is-phase-c");
+      duckBgMusic(false);
       litState = [false, false, false, false, false];
       blowProgress = 0;
       currentTilt = 0;

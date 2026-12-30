@@ -288,11 +288,7 @@
     }
 
     if (audioCtrl && typeof audioCtrl.setTempoAndVolume === "function") {
-      if (key === "reveal") {
-        audioCtrl.setTempoAndVolume(0.9, 0.22);
-      } else {
-        audioCtrl.setTempoAndVolume(1.0, 0.8);
-      }
+      audioCtrl.setTempoAndVolume(1.0, 0.8);
     }
 
     let activeEl = null;
