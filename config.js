@@ -40,14 +40,14 @@ window.BDAY_CONFIG = {
   },
 
   /**
-   * 4. AUDIO SETUP (Plays audio track only from MP4 via jsDelivr CDN)
+   * 4. AUDIO SETUP (Faststart audio-only AAC/M4A via jsDelivr CDN)
    */
   audio: {
     enabled: true,
     trackTitle: "Malang",
     artistName: "From Dau • For Kanu 🤍",
     audioUrl:
-      "https://cdn.jsdelivr.net/gh/45schirag-creator/bdy_2@main/Asset/Song/20261228-0327-40.2677391.mp4",
+      "https://cdn.jsdelivr.net/gh/45schirag-creator/bdy_2@main/Asset/Song/malang.m4a",
   },
 
   /**

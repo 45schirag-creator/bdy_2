@@ -148,13 +148,11 @@
     const bgAudio = isVideoContainer
       ? document.createElement("video")
       : new Audio();
-    bgAudio.src = mediaUrl;
     bgAudio.preload = "auto";
     bgAudio.loop = true;
     bgAudio.volume = 0.8;
     if (isVideoContainer) {
       bgAudio.playsInline = true;
-      bgAudio.setAttribute("src", mediaUrl);
       bgAudio.setAttribute("aria-hidden", "true");
       bgAudio.setAttribute("playsinline", "");
       bgAudio.setAttribute("webkit-playsinline", "");
@@ -162,6 +160,7 @@
         "position:fixed;width:1px;height:1px;opacity:0.001;pointer-events:none;left:-10px;bottom:-10px;";
       document.body.appendChild(bgAudio);
     }
+    bgAudio.src = mediaUrl;
 
     pill.hidden = false;
     let missingAudio = false;
@@ -213,8 +212,8 @@
     const isPlaying = () => !bgAudio.paused;
 
     const setTempoAndVolume = (rate = 1.0, vol = 0.8) => {
-      bgAudio.playbackRate = rate;
-      bgAudio.volume = vol;
+      if (bgAudio.playbackRate !== rate) bgAudio.playbackRate = rate;
+      if (Math.abs(bgAudio.volume - vol) > 0.001) bgAudio.volume = vol;
     };
 
     toggleBtn.addEventListener("click", () => {
