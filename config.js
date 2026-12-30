@@ -14,8 +14,8 @@ window.BDAY_CONFIG = {
    * 2. RECIPIENT DETAILS
    */
   recipient: {
-    name: "Mikasa",
-    nickname: "(Kanu)",
+    name: "Kanu",
+    nickname: "",
     ageOrMilestone: "MY FAVORITE PERSON • KANU 💙",
     heroTagline:
       "Navy blue skies, off-white calm, Malang on repeat — and somehow, your favorite cricketer got lucky enough to know you.",
@@ -29,11 +29,11 @@ window.BDAY_CONFIG = {
     targetDateISO: "2026-12-28T00:00:00+05:30",
     showZeroTimerOnUnlock: true,
     lockedBadge: "SOMETHING SPECIAL FOR KANU 🔒",
-    lockedTitle: "Hold On, Mikasa...",
+    lockedTitle: "Hold On, Kanu...",
     lockedSubtitle: "Something straight from my heart unlocks at midnight.",
     lockedButtonText: "Unlocks at Midnight ⏳",
     unlockedBadge: "NAVY & OFF-WHITE • FOR KANU 💙",
-    unlockedTitle: "Happy Birthday, Mikasa (Kanu) 🤍",
+    unlockedTitle: "Happy Birthday, Kanu 🤍",
     unlockedSubtitle:
       "From your favorite cricketer, Dau — because you mean way more than just a text.",
     proceedButtonText: "Open Your Surprise 💙",
@@ -55,7 +55,7 @@ window.BDAY_CONFIG = {
    */
   cakeMoment: {
     enabled: true,
-    pennantName: "MIKASA",
+    pennantName: "KANU",
     cakeName: "Kanu",
     promptText: "Or Tap To Blow 🎂",
     afterBlowQuote:
@@ -130,11 +130,11 @@ window.BDAY_CONFIG = {
   letter: {
     enabled: true,
     envelopeBadge: "ONLY FOR KANU",
-    envelopeLabel: "For Mikasa (Kanu) 💙",
+    envelopeLabel: "For Kanu 💙",
     title: "Happy Birthday, Kanu",
     paragraphs: [
       "Hey Kanu,",
-      "Happy Birthday, Mikasa! I wanted to make something in your favorite navy blue and off-white—something that feels a little more like us than a normal birthday text.",
+      "Happy Birthday, Kanu! I wanted to make something in your favorite navy blue and off-white—something that feels a little more like us than a normal birthday text.",
       "On 25th December, I finally stopped keeping everything to myself and told you how I really feel. No matter how nervous I was, it’s still the best thing I’ve done in a long time—because with you, it’s always been way more than just friendship.",
       "Knowing I’m your favorite cricketer honestly feels better than hitting a century in a final. And somehow, your favorite song ‘Malang’ keeps playing in my head every time I think of your smile.",
       "I hope this year brings you everything calm, bright, and beautiful—just like the vibe you bring into my life. I’m always going to be right here cheering for you.",
@@ -157,7 +157,7 @@ window.BDAY_CONFIG = {
   finale: {
     enabled: true,
     certificateTag: "OFFICIAL BIRTHDAY KEEPSAKE",
-    certificateName: "Mikasa (Kanu)",
+    certificateName: "Kanu",
     hypeTitle: "My Favorite Person • 25 Dec & Always 💙",
     message:
       "Play ‘Malang’ loud today, Kanu — your favorite cricketer is always right here cheering for you. 🏏🤍",
