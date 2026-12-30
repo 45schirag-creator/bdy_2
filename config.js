@@ -137,7 +137,7 @@ window.BDAY_CONFIG = {
       "Happy Birthday, Kanu! I wanted to make something in your favorite navy blue and off-white—something that feels a little more like us than a normal birthday text.",
       "On 25th December, I finally stopped keeping everything to myself and told you how I really feel. No matter how nervous I was, it’s still the best thing I’ve done in a long time—because with you, it’s always been way more than just friendship.",
       "Knowing I’m your favorite cricketer honestly feels better than hitting a century in a final. And somehow, your favorite song ‘Malang’ keeps playing in my head every time I think of your smile.",
-      "I hope this year brings you everything calm, bright, and beautiful—just like the vibe you bring into my life. I’m always going to be right here cheering for you.",
+      "I hope the year ahead—and every year after—brings you everything calm, bright, and beautiful, just like the vibe you bring into my life. I’m always going to be right here cheering for you.",
     ],
     signOff: "Yours always, Dau 💙",
     nextButtonText: "One Last Thing →",
